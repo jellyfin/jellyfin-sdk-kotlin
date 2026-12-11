@@ -8,6 +8,7 @@ package org.jellyfin.sdk.api.operations
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.ByteArray
+import kotlin.Deprecated
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
@@ -202,13 +203,14 @@ public class LiveTvApi(
 	 *
 	 * @param newDevicesOnly Only discover new tuners.
 	 */
-	public suspend fun discvoverTuners(newDevicesOnly: Boolean? = false): Response<List<TunerHostInfo>> {
+	@Deprecated("This member is deprecated and may be removed in the future")
+	public suspend fun discvoverTuners(newDevicesOnly: Boolean? = false): Response<Unit> {
 		val pathParameters = emptyMap<String, Any?>()
 		val queryParameters = buildMap<String, Any?>(1) {
 			put("newDevicesOnly", newDevicesOnly)
 		}
 		val data = null
-		val response = api.`get`<List<TunerHostInfo>>("/LiveTv/Tuners/Discvover", pathParameters, queryParameters, data)
+		val response = api.`get`<Unit>("/LiveTv/Tuners/Discvover", pathParameters, queryParameters, data)
 		return response
 	}
 
