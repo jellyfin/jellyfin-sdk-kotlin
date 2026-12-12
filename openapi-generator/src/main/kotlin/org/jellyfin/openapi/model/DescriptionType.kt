@@ -5,4 +5,5 @@ enum class DescriptionType {
 	OPERATION_PARAMETER,
 	MODEL,
 	MODEL_PROPERTY,
+	MODEL_ENUM_CONSTANT,
 }

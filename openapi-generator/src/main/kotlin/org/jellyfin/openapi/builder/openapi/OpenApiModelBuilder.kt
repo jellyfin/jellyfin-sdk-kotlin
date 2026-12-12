@@ -31,14 +31,26 @@ class OpenApiModelBuilder(
 
 			// OpenAPI 3.1 enum
 			!data.oneOf.isNullOrEmpty() && data.oneOf.all { it.const is String } -> {
-				val constants = data.oneOf.orEmpty()
-					.map { it.const as String }
+				val constants = data.oneOf.orEmpty().map { constant ->
+					val name = constant.const as String
+					EnumApiModel.Constant(
+						name = name,
+						deprecated = constant.deprecated == true,
+						description = constant.description,
+					)
+				}
 				buildEnumModel(data, constants)
 			}
 
 			// Enum
 			!data.enum.isNullOrEmpty() -> {
-				val constants = data.enum.orEmpty().map { it.toString() }
+				val constants = data.enum.orEmpty().map {
+					EnumApiModel.Constant(
+						name = it.toString(),
+						description = null,
+						deprecated = false
+					)
+				}
 				buildEnumModel(data, constants)
 			}
 
@@ -116,11 +128,11 @@ class OpenApiModelBuilder(
 		}.toSet()
 	)
 
-	private fun buildEnumModel(data: Schema<Any>, constants: List<String>) = EnumApiModel(
+	private fun buildEnumModel(data: Schema<Any>, constants: List<EnumApiModel.Constant>) = EnumApiModel(
 		name = data.name,
 		description = data.description,
 		deprecated = data.deprecated == true,
 		interfaces = emptySet(),
-		constants = constants.toSet(),
+		constants = constants.distinctBy { it.name }.toSet(),
 	)
 }

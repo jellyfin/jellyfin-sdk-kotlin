@@ -30,7 +30,7 @@ class OpenApiDefaultValueBuilder : ContextBuilder<Schema<Any>, DefaultValue?> {
 		val reference = getSchemaReference(schema) ?: return null
 		val model = context.getOrGenerateModel(reference)
 		if (model !is EnumApiModel) return null
-		if (model.constants.none { it.equals(schemaDefault, ignoreCase = true) }) return null
+		if (model.constants.none { it.name.equals(schemaDefault, ignoreCase = true) }) return null
 
 		return DefaultValue.EnumMember(
 			enumType = ClassName(Packages.MODEL, model.name),

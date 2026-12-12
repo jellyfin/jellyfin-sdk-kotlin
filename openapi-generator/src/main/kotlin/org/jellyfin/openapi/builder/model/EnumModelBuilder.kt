@@ -55,12 +55,18 @@ class EnumModelBuilder(
 				}.build())
 
 				// Members
-				data.constants.forEach {
+				data.constants.forEach { constant ->
 					addEnumConstant(
-						it.toScreamingSnakeCase(from = CaseFormat.CAPITALIZED_CAMEL),
+						constant.name.toScreamingSnakeCase(from = CaseFormat.CAPITALIZED_CAMEL),
 						TypeSpec.anonymousClassBuilder().apply {
-							addAnnotation(AnnotationSpec.builder(Types.SERIAL_NAME).addMember("%S", it).build())
-							addSuperclassConstructorParameter("%S", it)
+							descriptionBuilder.build(DescriptionType.MODEL_ENUM_CONSTANT, constant.description)?.let {
+								addKdoc("%L", it)
+							}
+							if (constant.deprecated) addAnnotation(deprecatedAnnotationSpecBuilder.build(Strings.DEPRECATED_MEMBER))
+							addAnnotation(
+								AnnotationSpec.builder(Types.SERIAL_NAME).addMember("%S", constant.name).build()
+							)
+							addSuperclassConstructorParameter("%S", constant.name)
 						}.build()
 					)
 				}
@@ -89,8 +95,8 @@ class EnumModelBuilder(
 						data.constants.forEach { member ->
 							addStatement(
 								"%S -> %N",
-								member,
-								member.toScreamingSnakeCase(from = CaseFormat.CAPITALIZED_CAMEL)
+								member.name,
+								member.name.toScreamingSnakeCase(from = CaseFormat.CAPITALIZED_CAMEL)
 							)
 						}
 						addStatement("else -> null")

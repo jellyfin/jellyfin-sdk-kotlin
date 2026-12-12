@@ -5,5 +5,11 @@ data class EnumApiModel(
 	override val description: String?,
 	override val deprecated: Boolean,
 	override val interfaces: Set<String>,
-	val constants: Set<String>,
-) : ApiModel
+	val constants: Set<Constant>,
+) : ApiModel {
+	data class Constant(
+		val name: String,
+		val description: String?,
+		val deprecated: Boolean,
+	)
+}
