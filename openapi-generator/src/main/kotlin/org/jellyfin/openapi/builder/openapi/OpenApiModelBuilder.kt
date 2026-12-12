@@ -20,7 +20,7 @@ class OpenApiModelBuilder(
 	override fun build(context: GeneratorContext, data: Schema<Any>): ApiModel {
 		return when {
 			// Object
-			data.type == "object" -> when {
+			data.primaryType == "object" -> when {
 				// When properties set, use the object model
 				!data.properties.isNullOrEmpty() -> buildObjectModel(context, data)
 				// When oneOf set, use the interface model
@@ -28,11 +28,22 @@ class OpenApiModelBuilder(
 				// Otherwise use an empty object model
 				else -> buildObjectModel(context, data)
 			}
+
+			// OpenAPI 3.1 enum
+			!data.oneOf.isNullOrEmpty() && data.oneOf.all { it.const is String } -> {
+				val constants = data.oneOf.orEmpty()
+					.map { it.const as String }
+				buildEnumModel(data, constants)
+			}
+
 			// Enum
-			data.enum.isNotEmpty() -> buildEnumModel(data)
+			!data.enum.isNullOrEmpty() -> {
+				val constants = data.enum.orEmpty().map { it.toString() }
+				buildEnumModel(data, constants)
+			}
 
 			// Unknown type
-			else -> throw NotImplementedError("Unknown top-level type: ${data.type} for ${data.name}")
+			else -> throw NotImplementedError("Unknown top-level type: ${data.primaryType} for ${data.name}")
 		}
 	}
 
@@ -59,6 +70,7 @@ class OpenApiModelBuilder(
 						deprecated = it.deprecated,
 					)
 				}.toSet()
+
 				is InterfaceApiModel -> model.properties
 				else -> null
 			}
@@ -104,11 +116,11 @@ class OpenApiModelBuilder(
 		}.toSet()
 	)
 
-	private fun buildEnumModel(data: Schema<Any>) = EnumApiModel(
+	private fun buildEnumModel(data: Schema<Any>, constants: List<String>) = EnumApiModel(
 		name = data.name,
 		description = data.description,
 		deprecated = data.deprecated == true,
 		interfaces = emptySet(),
-		constants = data.enum.orEmpty().map { it.toString() }.toSet(),
+		constants = constants.toSet(),
 	)
 }

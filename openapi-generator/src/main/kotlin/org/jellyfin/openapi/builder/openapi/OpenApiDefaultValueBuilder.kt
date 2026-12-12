@@ -39,16 +39,15 @@ class OpenApiDefaultValueBuilder : ContextBuilder<Schema<Any>, DefaultValue?> {
 		)
 	}
 
-	private fun getSchemaReference(schema: Schema<Any>): String? = when {
-		schema is ComposedSchema -> when {
-			// Limited support for anyOf / allOf containing a single item
-			schema.anyOf?.size == 1 -> getSchemaReference(schema.anyOf.first())
-			schema.allOf?.size == 1 -> getSchemaReference(schema.allOf.first())
-			else -> throw OpenApiTypeBuilder.UnknownTypeError(schema.type, schema.format)
+	private fun getSchemaReference(schema: Schema<*>): String? {
+		val composedSchema = schema.singleComposedSchema
+		return when {
+			composedSchema != null -> getSchemaReference(composedSchema)
+			schema is ComposedSchema -> throw OpenApiTypeBuilder.UnknownTypeError(schema.type, schema.format)
+
+			schema.`$ref` != null -> schema.`$ref`
+
+			else -> null
 		}
-
-		schema.`$ref` != null -> schema.`$ref`
-
-		else -> null
 	}
 }
