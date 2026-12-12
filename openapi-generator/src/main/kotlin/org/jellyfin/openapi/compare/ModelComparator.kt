@@ -42,13 +42,13 @@ class ModelComparator {
 	) = buildCompareCollectionDiff(
 		first = oldModel?.constants ?: newModel.constants,
 		second = newModel.constants,
-		keySelector = { this },
-		comparator = { oldConstant, newConstant -> oldConstant == newConstant },
-		createModel = { _, newConstant ->
+		keySelector = { name },
+		createModel = { oldConstant, newConstant ->
 			CompareModelConstant(
-				name = newConstant,
-				changes = buildCompareValueDiffCollection(oldModel, newModel) {
-					detect({ name }, "Name")
+				name = newConstant.name,
+				changes = buildCompareValueDiffCollection(oldConstant, newConstant) {
+					detect({ description }, "Description")
+					detect({ deprecated }, "Deprecated")
 				}
 			)
 		},
