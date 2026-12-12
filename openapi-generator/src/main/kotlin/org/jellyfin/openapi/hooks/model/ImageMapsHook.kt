@@ -4,6 +4,7 @@ import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.plusParameter
 import io.swagger.v3.oas.models.media.Schema
 import org.jellyfin.openapi.builder.openapi.OpenApiTypeBuilder
+import org.jellyfin.openapi.builder.openapi.isNullable
 import org.jellyfin.openapi.constants.Packages
 import org.jellyfin.openapi.constants.Types
 import org.jellyfin.openapi.hooks.ModelTypePath
@@ -23,7 +24,7 @@ class ImageMapsHook : TypeBuilderHook {
 		else -> null
 	}?.copy(
 		// Add nullability
-		nullable = schema.nullable ?: false
+		nullable = schema.isNullable
 	)
 
 	private fun buildImageBlurHashes() = Types.MAP

@@ -10,6 +10,7 @@ import io.swagger.v3.oas.models.media.BooleanSchema
 import io.swagger.v3.oas.models.media.ComposedSchema
 import io.swagger.v3.oas.models.media.DateTimeSchema
 import io.swagger.v3.oas.models.media.IntegerSchema
+import io.swagger.v3.oas.models.media.JsonSchema
 import io.swagger.v3.oas.models.media.MapSchema
 import io.swagger.v3.oas.models.media.NumberSchema
 import io.swagger.v3.oas.models.media.Schema
@@ -62,12 +63,10 @@ class OpenApiTypeBuilder(
 			is ArraySchema -> buildArrayType(path, schema)
 			is MapSchema -> buildMapType(path, schema)
 			// Composed
-			is ComposedSchema -> when {
-				// Limited support for anyOf / allOf containing a single item
-				schema.anyOf?.size == 1 -> buildSchema(path, schema.anyOf.first())
-				schema.allOf?.size == 1 -> buildSchema(path, schema.allOf.first())
-				else -> throw UnknownTypeError(schema.type, schema.format)
-			}
+			is ComposedSchema -> schema.singleComposedSchema?.let { buildSchema(path, it) }
+				?: throw UnknownTypeError(schema.type, schema.format)
+			// OpenAPI 3.1 uses JsonSchema for all types
+			is JsonSchema -> buildJsonSchema(path, schema)
 			else -> when {
 				// Special handling for empty schema - all valid JSON is allowed
 				schema.isEmpty() -> buildJsonElement()
@@ -75,10 +74,35 @@ class OpenApiTypeBuilder(
 			}
 		}.copy(
 			// Add nullability
-			nullable = schema.nullable ?: false,
+			nullable = schema.isNullable,
 			// Remove tags when set
 			tags = emptyMap()
 		)
+	}
+
+	private fun buildJsonSchema(path: TypePath, schema: JsonSchema): TypeName {
+		val composedSchema = schema.singleComposedSchema
+		val primaryType = schema.primaryType
+
+		return when {
+			composedSchema != null -> buildSchema(path, composedSchema)
+
+			primaryType == "string" -> when (schema.format) {
+				"date-time" -> buildDateTime()
+				"uuid" -> buildUUIDType()
+				"binary" -> buildBinary()
+				else -> buildString()
+			}
+
+			primaryType == "boolean" -> buildBoolean()
+			primaryType == "integer" || primaryType == "number" -> buildNumber(schema)
+			primaryType == "array" -> buildArrayType(path, schema)
+			primaryType == "object" && schema.additionalProperties is Schema<*> -> buildMapType(path, schema)
+
+			schema.types.isNullOrEmpty() && schema.isEmpty() -> buildJsonElement()
+
+			else -> throw UnknownTypeError(schema.types?.toString(), schema.format)
+		}
 	}
 
 	fun buildNumber(schema: Schema<*>) = when (schema.format) {
@@ -86,7 +110,7 @@ class OpenApiTypeBuilder(
 		"int64" -> Types.LONG
 		"double" -> Types.DOUBLE
 		"float" -> Types.FLOAT
-		else -> throw UnknownTypeError(schema.type, schema.format)
+		else -> throw UnknownTypeError(schema.primaryType, schema.format)
 	}
 
 	fun buildString() = Types.STRING
@@ -94,7 +118,7 @@ class OpenApiTypeBuilder(
 	fun buildDateTime() = Types.DATETIME
 	fun buildUUIDType() = Types.UUID
 
-	fun buildArrayType(path: TypePath, schema: ArraySchema): ParameterizedTypeName {
+	fun buildArrayType(path: TypePath, schema: Schema<*>): ParameterizedTypeName {
 		val type = when {
 			// Parameters in API operations use less-strict Collection interface
 			path is ApiTypePath && path.isParameterType() -> Types.COLLECTION
@@ -105,7 +129,7 @@ class OpenApiTypeBuilder(
 		return type.plusParameter(buildSchema(path, schema.items as Schema<*>))
 	}
 
-	fun buildMapType(path: TypePath, schema: MapSchema) = Types.MAP
+	fun buildMapType(path: TypePath, schema: Schema<*>) = Types.MAP
 		.plusParameter(Types.STRING)
 		.plusParameter(buildSchema(path, schema.additionalProperties as Schema<*>))
 
@@ -125,6 +149,9 @@ class OpenApiTypeBuilder(
 		type == null &&
 			format == null &&
 			`$ref` == null &&
+			allOf == null &&
+			anyOf == null &&
+			oneOf == null &&
 			multipleOf == null &&
 			maxProperties == null &&
 			minProperties == null &&

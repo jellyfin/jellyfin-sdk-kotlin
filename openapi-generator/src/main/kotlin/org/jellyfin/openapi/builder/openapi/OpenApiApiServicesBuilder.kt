@@ -1,15 +1,13 @@
 package org.jellyfin.openapi.builder.openapi
 
 import com.squareup.kotlinpoet.TypeName
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.swagger.v3.oas.models.Operation
 import io.swagger.v3.oas.models.PathItem
 import io.swagger.v3.oas.models.Paths
-import io.swagger.v3.oas.models.media.IntegerSchema
 import io.swagger.v3.oas.models.media.Schema
-import io.swagger.v3.oas.models.media.StringSchema
 import io.swagger.v3.oas.models.parameters.Parameter
 import io.swagger.v3.oas.models.parameters.RequestBody
-import io.github.oshai.kotlinlogging.KotlinLogging
 import net.pearx.kasechange.CaseFormat
 import net.pearx.kasechange.toCamelCase
 import org.jellyfin.openapi.OpenApiGeneratorError
@@ -85,12 +83,12 @@ class OpenApiApiServicesBuilder(
 	}
 
 	private fun buildValidation(schema: Schema<*>): ParameterValidation? = when {
-		schema is IntegerSchema && schema.minimum != null && schema.maximum != null -> IntRangeValidation(
+		schema.primaryType == "integer" && schema.minimum != null && schema.maximum != null -> IntRangeValidation(
 			schema.minimum.intValueExact(),
 			schema.maximum.intValueExact()
 		)
 
-		schema is StringSchema && schema.pattern != null -> RegexValidation(schema.pattern)
+		schema.primaryType == "string" && schema.pattern != null -> RegexValidation(schema.pattern)
 
 		else -> null
 	}
