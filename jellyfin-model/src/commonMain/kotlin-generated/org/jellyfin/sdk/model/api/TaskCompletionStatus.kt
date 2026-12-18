@@ -17,12 +17,24 @@ import kotlinx.serialization.Serializable
 public enum class TaskCompletionStatus(
 	public val serialName: String,
 ) {
+	/**
+	 * The completed.
+	 */
 	@SerialName("Completed")
 	COMPLETED("Completed"),
+	/**
+	 * The failed.
+	 */
 	@SerialName("Failed")
 	FAILED("Failed"),
+	/**
+	 * Manually cancelled by the user.
+	 */
 	@SerialName("Cancelled")
 	CANCELLED("Cancelled"),
+	/**
+	 * Aborted due to a system failure or shutdown.
+	 */
 	@SerialName("Aborted")
 	ABORTED("Aborted"),
 	;

@@ -8,6 +8,7 @@
 package org.jellyfin.sdk.model.api
 
 import kotlin.Boolean
+import kotlin.Deprecated
 import kotlin.Int
 import kotlin.String
 import kotlin.collections.List
@@ -60,6 +61,7 @@ public data class UserPolicy(
 	public val blockedTags: List<String>? = null,
 	@SerialName("AllowedTags")
 	public val allowedTags: List<String>? = null,
+	@Deprecated("This member is deprecated and may be removed in the future")
 	@SerialName("EnableUserPreferenceAccess")
 	public val enableUserPreferenceAccess: Boolean,
 	@SerialName("AccessSchedules")
@@ -130,7 +132,7 @@ public data class UserPolicy(
 	@SerialName("PasswordResetProviderId")
 	public val passwordResetProviderId: String,
 	/**
-	 * A value indicating what SyncPlay features the user can access.
+	 * Enum SyncPlayUserAccessType.
 	 */
 	@SerialName("SyncPlayAccess")
 	public val syncPlayAccess: SyncPlayUserAccessType,

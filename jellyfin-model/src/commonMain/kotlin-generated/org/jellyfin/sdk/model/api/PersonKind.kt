@@ -17,56 +17,135 @@ import kotlinx.serialization.Serializable
 public enum class PersonKind(
 	public val serialName: String,
 ) {
+	/**
+	 * An unknown person kind.
+	 */
 	@SerialName("Unknown")
 	UNKNOWN("Unknown"),
+	/**
+	 * A person whose profession is acting on the stage, in films, or on television.
+	 */
 	@SerialName("Actor")
 	ACTOR("Actor"),
+	/**
+	 * A person who supervises the actors and other staff in a film, play, or similar production.
+	 */
 	@SerialName("Director")
 	DIRECTOR("Director"),
+	/**
+	 * A person who writes music, especially as a professional occupation.
+	 */
 	@SerialName("Composer")
 	COMPOSER("Composer"),
+	/**
+	 * A writer of a book, article, or document. Can also be used as a generic term for music writer if there is a lack of specificity.
+	 */
 	@SerialName("Writer")
 	WRITER("Writer"),
+	/**
+	 * A well-known actor or other performer who appears in a work in which they do not have a regular role.
+	 */
 	@SerialName("GuestStar")
 	GUEST_STAR("GuestStar"),
+	/**
+	 * A person responsible for the financial and managerial aspects of the making of a film or broadcast or for staging a play, opera, etc.
+	 */
 	@SerialName("Producer")
 	PRODUCER("Producer"),
+	/**
+	 * A person who directs the performance of an orchestra or choir.
+	 */
 	@SerialName("Conductor")
 	CONDUCTOR("Conductor"),
+	/**
+	 * A person who writes the words to a song or musical.
+	 */
 	@SerialName("Lyricist")
 	LYRICIST("Lyricist"),
+	/**
+	 * A person who adapts a musical composition for performance.
+	 */
 	@SerialName("Arranger")
 	ARRANGER("Arranger"),
+	/**
+	 * An audio engineer who performed a general engineering role.
+	 */
 	@SerialName("Engineer")
 	ENGINEER("Engineer"),
+	/**
+	 * An engineer responsible for using a mixing console to mix a recorded track into a single piece of music suitable for release.
+	 */
 	@SerialName("Mixer")
 	MIXER("Mixer"),
+	/**
+	 * A person who remixed a recording by taking one or more other tracks, substantially altering them and mixing them together with other material.
+	 */
 	@SerialName("Remixer")
 	REMIXER("Remixer"),
+	/**
+	 * A person who created the material.
+	 */
 	@SerialName("Creator")
 	CREATOR("Creator"),
+	/**
+	 * A person who was the artist.
+	 */
 	@SerialName("Artist")
 	ARTIST("Artist"),
+	/**
+	 * A person who was the album artist.
+	 */
 	@SerialName("AlbumArtist")
 	ALBUM_ARTIST("AlbumArtist"),
+	/**
+	 * A person who was the author.
+	 */
 	@SerialName("Author")
 	AUTHOR("Author"),
+	/**
+	 * A person who was the illustrator.
+	 */
 	@SerialName("Illustrator")
 	ILLUSTRATOR("Illustrator"),
+	/**
+	 * A person responsible for drawing the art.
+	 */
 	@SerialName("Penciller")
 	PENCILLER("Penciller"),
+	/**
+	 * A person responsible for inking the pencil art.
+	 */
 	@SerialName("Inker")
 	INKER("Inker"),
+	/**
+	 * A person responsible for applying color to drawings.
+	 */
 	@SerialName("Colorist")
 	COLORIST("Colorist"),
+	/**
+	 * A person responsible for drawing text and speech bubbles.
+	 */
 	@SerialName("Letterer")
 	LETTERER("Letterer"),
+	/**
+	 * A person responsible for drawing the cover art.
+	 */
 	@SerialName("CoverArtist")
 	COVER_ARTIST("CoverArtist"),
+	/**
+	 * A person contributing to a resource by revising or elucidating the content, e.g., adding an introduction, notes, or other critical matter.
+	 * An editor may also prepare a resource for production, publication, or distribution.
+	 */
 	@SerialName("Editor")
 	EDITOR("Editor"),
+	/**
+	 * A person who renders a text from one language into another.
+	 */
 	@SerialName("Translator")
 	TRANSLATOR("Translator"),
+	/**
+	 * A person who narrates a book or other work.
+	 */
 	@SerialName("Narrator")
 	NARRATOR("Narrator"),
 	;

@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class ImageSavingConvention(
 	public val serialName: String,
 ) {
+	/**
+	 * The legacy naming convention.
+	 */
 	@SerialName("Legacy")
 	LEGACY("Legacy"),
+	/**
+	 * The naming convention compatible with other media servers and metadata managers.
+	 */
 	@SerialName("Compatible")
 	COMPATIBLE("Compatible"),
 	;

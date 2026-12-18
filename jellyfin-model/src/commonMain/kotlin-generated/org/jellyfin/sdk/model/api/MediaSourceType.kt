@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class MediaSourceType(
 	public val serialName: String,
 ) {
+	/**
+	 * A default media source.
+	 */
 	@SerialName("Default")
 	DEFAULT("Default"),
+	/**
+	 * A grouping of media sources.
+	 */
 	@SerialName("Grouping")
 	GROUPING("Grouping"),
+	/**
+	 * A placeholder media source, for example a disc that has to be inserted.
+	 */
 	@SerialName("Placeholder")
 	PLACEHOLDER("Placeholder"),
 	;

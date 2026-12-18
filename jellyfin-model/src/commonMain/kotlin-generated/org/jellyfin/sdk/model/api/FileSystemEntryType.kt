@@ -17,12 +17,24 @@ import kotlinx.serialization.Serializable
 public enum class FileSystemEntryType(
 	public val serialName: String,
 ) {
+	/**
+	 * The file.
+	 */
 	@SerialName("File")
 	FILE("File"),
+	/**
+	 * The directory.
+	 */
 	@SerialName("Directory")
 	DIRECTORY("Directory"),
+	/**
+	 * The network computer.
+	 */
 	@SerialName("NetworkComputer")
 	NETWORK_COMPUTER("NetworkComputer"),
+	/**
+	 * The network share.
+	 */
 	@SerialName("NetworkShare")
 	NETWORK_SHARE("NetworkShare"),
 	;

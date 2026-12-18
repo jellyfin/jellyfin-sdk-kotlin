@@ -17,20 +17,44 @@ import kotlinx.serialization.Serializable
 public enum class TonemappingAlgorithm(
 	public val serialName: String,
 ) {
+	/**
+	 * None.
+	 */
 	@SerialName("none")
 	NONE("none"),
+	/**
+	 * Clip.
+	 */
 	@SerialName("clip")
 	CLIP("clip"),
+	/**
+	 * Linear.
+	 */
 	@SerialName("linear")
 	LINEAR("linear"),
+	/**
+	 * Gamma.
+	 */
 	@SerialName("gamma")
 	GAMMA("gamma"),
+	/**
+	 * Reinhard.
+	 */
 	@SerialName("reinhard")
 	REINHARD("reinhard"),
+	/**
+	 * Hable.
+	 */
 	@SerialName("hable")
 	HABLE("hable"),
+	/**
+	 * Mobius.
+	 */
 	@SerialName("mobius")
 	MOBIUS("mobius"),
+	/**
+	 * BT2390.
+	 */
 	@SerialName("bt2390")
 	BT_2390("bt2390"),
 	;

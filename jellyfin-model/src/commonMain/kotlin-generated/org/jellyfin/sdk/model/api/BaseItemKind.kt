@@ -17,78 +17,189 @@ import kotlinx.serialization.Serializable
 public enum class BaseItemKind(
 	public val serialName: String,
 ) {
+	/**
+	 * Item is aggregate folder.
+	 */
 	@SerialName("AggregateFolder")
 	AGGREGATE_FOLDER("AggregateFolder"),
+	/**
+	 * Item is audio.
+	 */
 	@SerialName("Audio")
 	AUDIO("Audio"),
+	/**
+	 * Item is audio book.
+	 */
 	@SerialName("AudioBook")
 	AUDIO_BOOK("AudioBook"),
+	/**
+	 * Item is base plugin folder.
+	 */
 	@SerialName("BasePluginFolder")
 	BASE_PLUGIN_FOLDER("BasePluginFolder"),
+	/**
+	 * Item is book.
+	 */
 	@SerialName("Book")
 	BOOK("Book"),
+	/**
+	 * Item is box set.
+	 */
 	@SerialName("BoxSet")
 	BOX_SET("BoxSet"),
+	/**
+	 * Item is channel.
+	 */
 	@SerialName("Channel")
 	CHANNEL("Channel"),
+	/**
+	 * Item is channel folder item.
+	 */
 	@SerialName("ChannelFolderItem")
 	CHANNEL_FOLDER_ITEM("ChannelFolderItem"),
+	/**
+	 * Item is collection folder.
+	 */
 	@SerialName("CollectionFolder")
 	COLLECTION_FOLDER("CollectionFolder"),
+	/**
+	 * Item is episode.
+	 */
 	@SerialName("Episode")
 	EPISODE("Episode"),
+	/**
+	 * Item is folder.
+	 */
 	@SerialName("Folder")
 	FOLDER("Folder"),
+	/**
+	 * Item is genre.
+	 */
 	@SerialName("Genre")
 	GENRE("Genre"),
+	/**
+	 * Item is manual playlists folder.
+	 */
 	@SerialName("ManualPlaylistsFolder")
 	MANUAL_PLAYLISTS_FOLDER("ManualPlaylistsFolder"),
+	/**
+	 * Item is movie.
+	 */
 	@SerialName("Movie")
 	MOVIE("Movie"),
+	/**
+	 * Item is a live tv channel.
+	 */
 	@SerialName("LiveTvChannel")
 	LIVE_TV_CHANNEL("LiveTvChannel"),
+	/**
+	 * Item is a live tv program.
+	 */
 	@SerialName("LiveTvProgram")
 	LIVE_TV_PROGRAM("LiveTvProgram"),
+	/**
+	 * Item is music album.
+	 */
 	@SerialName("MusicAlbum")
 	MUSIC_ALBUM("MusicAlbum"),
+	/**
+	 * Item is music artist.
+	 */
 	@SerialName("MusicArtist")
 	MUSIC_ARTIST("MusicArtist"),
+	/**
+	 * Item is music genre.
+	 */
 	@SerialName("MusicGenre")
 	MUSIC_GENRE("MusicGenre"),
+	/**
+	 * Item is music video.
+	 */
 	@SerialName("MusicVideo")
 	MUSIC_VIDEO("MusicVideo"),
+	/**
+	 * Item is person.
+	 */
 	@SerialName("Person")
 	PERSON("Person"),
+	/**
+	 * Item is photo.
+	 */
 	@SerialName("Photo")
 	PHOTO("Photo"),
+	/**
+	 * Item is photo album.
+	 */
 	@SerialName("PhotoAlbum")
 	PHOTO_ALBUM("PhotoAlbum"),
+	/**
+	 * Item is playlist.
+	 */
 	@SerialName("Playlist")
 	PLAYLIST("Playlist"),
+	/**
+	 * Item is playlist folder.
+	 */
 	@SerialName("PlaylistsFolder")
 	PLAYLISTS_FOLDER("PlaylistsFolder"),
+	/**
+	 * Item is program.
+	 */
 	@SerialName("Program")
 	PROGRAM("Program"),
+	/**
+	 * Item is recording.
+	 */
 	@SerialName("Recording")
 	RECORDING("Recording"),
+	/**
+	 * Item is season.
+	 */
 	@SerialName("Season")
 	SEASON("Season"),
+	/**
+	 * Item is series.
+	 */
 	@SerialName("Series")
 	SERIES("Series"),
+	/**
+	 * Item is studio.
+	 */
 	@SerialName("Studio")
 	STUDIO("Studio"),
+	/**
+	 * Item is trailer.
+	 */
 	@SerialName("Trailer")
 	TRAILER("Trailer"),
+	/**
+	 * Item is live tv channel.
+	 */
 	@SerialName("TvChannel")
 	TV_CHANNEL("TvChannel"),
+	/**
+	 * Item is live tv program.
+	 */
 	@SerialName("TvProgram")
 	TV_PROGRAM("TvProgram"),
+	/**
+	 * Item is user root folder.
+	 */
 	@SerialName("UserRootFolder")
 	USER_ROOT_FOLDER("UserRootFolder"),
+	/**
+	 * Item is user view.
+	 */
 	@SerialName("UserView")
 	USER_VIEW("UserView"),
+	/**
+	 * Item is video.
+	 */
 	@SerialName("Video")
 	VIDEO("Video"),
+	/**
+	 * Item is year.
+	 */
 	@SerialName("Year")
 	YEAR("Year"),
 	;

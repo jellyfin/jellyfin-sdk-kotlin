@@ -5,6 +5,7 @@
 // Please read the README.md file in the openapi-generator module for additional information.
 package org.jellyfin.sdk.model.api
 
+import kotlin.Deprecated
 import kotlin.String
 import kotlin.requireNotNull
 import kotlinx.serialization.SerialName
@@ -14,10 +15,12 @@ import kotlinx.serialization.Serializable
 public enum class ForgotPasswordAction(
 	public val serialName: String,
 ) {
+	@Deprecated("This member is deprecated and may be removed in the future")
 	@SerialName("ContactAdmin")
 	CONTACT_ADMIN("ContactAdmin"),
 	@SerialName("PinCode")
 	PIN_CODE("PinCode"),
+	@Deprecated("This member is deprecated and may be removed in the future")
 	@SerialName("InNetworkRequired")
 	IN_NETWORK_REQUIRED("InNetworkRequired"),
 	;

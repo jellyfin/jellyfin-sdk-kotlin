@@ -17,22 +17,49 @@ import kotlinx.serialization.Serializable
 public enum class GroupUpdateType(
 	public val serialName: String,
 ) {
+	/**
+	 * The user-joined update. Tells members of a group about a new user.
+	 */
 	@SerialName("UserJoined")
 	USER_JOINED("UserJoined"),
+	/**
+	 * The user-left update. Tells members of a group that a user left.
+	 */
 	@SerialName("UserLeft")
 	USER_LEFT("UserLeft"),
+	/**
+	 * The group-joined update. Tells a user that the group has been joined.
+	 */
 	@SerialName("GroupJoined")
 	GROUP_JOINED("GroupJoined"),
+	/**
+	 * The group-left update. Tells a user that the group has been left.
+	 */
 	@SerialName("GroupLeft")
 	GROUP_LEFT("GroupLeft"),
+	/**
+	 * The group-state update. Tells members of the group that the state changed.
+	 */
 	@SerialName("StateUpdate")
 	STATE_UPDATE("StateUpdate"),
+	/**
+	 * The play-queue update. Tells a user the playing queue of the group.
+	 */
 	@SerialName("PlayQueue")
 	PLAY_QUEUE("PlayQueue"),
+	/**
+	 * The not-in-group error. Tells a user that they don't belong to a group.
+	 */
 	@SerialName("NotInGroup")
 	NOT_IN_GROUP("NotInGroup"),
+	/**
+	 * The group-does-not-exist error. Sent when trying to join a non-existing group.
+	 */
 	@SerialName("GroupDoesNotExist")
 	GROUP_DOES_NOT_EXIST("GroupDoesNotExist"),
+	/**
+	 * The library-access-denied error. Sent when a user tries to join a group without required access to the library.
+	 */
 	@SerialName("LibraryAccessDenied")
 	LIBRARY_ACCESS_DENIED("LibraryAccessDenied"),
 	;

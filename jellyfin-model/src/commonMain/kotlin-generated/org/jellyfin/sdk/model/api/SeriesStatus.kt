@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class SeriesStatus(
 	public val serialName: String,
 ) {
+	/**
+	 * The continuing status. This indicates that a series is currently releasing.
+	 */
 	@SerialName("Continuing")
 	CONTINUING("Continuing"),
+	/**
+	 * The ended status. This indicates that a series has completed and is no longer being released.
+	 */
 	@SerialName("Ended")
 	ENDED("Ended"),
+	/**
+	 * The unreleased status. This indicates that a series has not been released yet.
+	 */
 	@SerialName("Unreleased")
 	UNRELEASED("Unreleased"),
 	;

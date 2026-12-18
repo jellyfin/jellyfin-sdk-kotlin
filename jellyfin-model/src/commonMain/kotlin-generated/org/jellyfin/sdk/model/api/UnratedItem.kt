@@ -17,22 +17,49 @@ import kotlinx.serialization.Serializable
 public enum class UnratedItem(
 	public val serialName: String,
 ) {
+	/**
+	 * A movie.
+	 */
 	@SerialName("Movie")
 	MOVIE("Movie"),
+	/**
+	 * A trailer.
+	 */
 	@SerialName("Trailer")
 	TRAILER("Trailer"),
+	/**
+	 * A series.
+	 */
 	@SerialName("Series")
 	SERIES("Series"),
+	/**
+	 * Music.
+	 */
 	@SerialName("Music")
 	MUSIC("Music"),
+	/**
+	 * A book.
+	 */
 	@SerialName("Book")
 	BOOK("Book"),
+	/**
+	 * A live TV channel.
+	 */
 	@SerialName("LiveTvChannel")
 	LIVE_TV_CHANNEL("LiveTvChannel"),
+	/**
+	 * A live TV program.
+	 */
 	@SerialName("LiveTvProgram")
 	LIVE_TV_PROGRAM("LiveTvProgram"),
+	/**
+	 * Channel content.
+	 */
 	@SerialName("ChannelContent")
 	CHANNEL_CONTENT("ChannelContent"),
+	/**
+	 * Another type, not covered by the other fields.
+	 */
 	@SerialName("Other")
 	OTHER("Other"),
 	;

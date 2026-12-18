@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class RepeatMode(
 	public val serialName: String,
 ) {
+	/**
+	 * Nothing is repeated.
+	 */
 	@SerialName("RepeatNone")
 	REPEAT_NONE("RepeatNone"),
+	/**
+	 * The whole queue is repeated.
+	 */
 	@SerialName("RepeatAll")
 	REPEAT_ALL("RepeatAll"),
+	/**
+	 * The current item is repeated.
+	 */
 	@SerialName("RepeatOne")
 	REPEAT_ONE("RepeatOne"),
 	;

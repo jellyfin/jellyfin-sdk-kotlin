@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class IsoType(
 	public val serialName: String,
 ) {
+	/**
+	 * The DVD.
+	 */
 	@SerialName("Dvd")
 	DVD("Dvd"),
+	/**
+	 * The blu ray.
+	 */
 	@SerialName("BluRay")
 	BLU_RAY("BluRay"),
 	;

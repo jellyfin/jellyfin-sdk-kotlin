@@ -17,12 +17,24 @@ import kotlinx.serialization.Serializable
 public enum class SendCommandType(
 	public val serialName: String,
 ) {
+	/**
+	 * The unpause command. Instructs users to unpause playback.
+	 */
 	@SerialName("Unpause")
 	UNPAUSE("Unpause"),
+	/**
+	 * The pause command. Instructs users to pause playback.
+	 */
 	@SerialName("Pause")
 	PAUSE("Pause"),
+	/**
+	 * The stop command. Instructs users to stop playback.
+	 */
 	@SerialName("Stop")
 	STOP("Stop"),
+	/**
+	 * The seek command. Instructs users to seek to a specified time.
+	 */
 	@SerialName("Seek")
 	SEEK("Seek"),
 	;

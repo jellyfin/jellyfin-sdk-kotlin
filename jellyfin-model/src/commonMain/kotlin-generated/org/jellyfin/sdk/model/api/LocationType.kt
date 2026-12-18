@@ -17,12 +17,24 @@ import kotlinx.serialization.Serializable
 public enum class LocationType(
 	public val serialName: String,
 ) {
+	/**
+	 * The file system.
+	 */
 	@SerialName("FileSystem")
 	FILE_SYSTEM("FileSystem"),
+	/**
+	 * The remote.
+	 */
 	@SerialName("Remote")
 	REMOTE("Remote"),
+	/**
+	 * The virtual.
+	 */
 	@SerialName("Virtual")
 	VIRTUAL("Virtual"),
+	/**
+	 * The offline.
+	 */
 	@SerialName("Offline")
 	OFFLINE("Offline"),
 	;

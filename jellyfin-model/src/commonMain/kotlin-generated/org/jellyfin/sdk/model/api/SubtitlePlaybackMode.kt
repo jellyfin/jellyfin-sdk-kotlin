@@ -17,14 +17,29 @@ import kotlinx.serialization.Serializable
 public enum class SubtitlePlaybackMode(
 	public val serialName: String,
 ) {
+	/**
+	 * The default subtitle playback mode.
+	 */
 	@SerialName("Default")
 	DEFAULT("Default"),
+	/**
+	 * Always show subtitles.
+	 */
 	@SerialName("Always")
 	ALWAYS("Always"),
+	/**
+	 * Only show forced subtitles.
+	 */
 	@SerialName("OnlyForced")
 	ONLY_FORCED("OnlyForced"),
+	/**
+	 * Don't show subtitles.
+	 */
 	@SerialName("None")
 	NONE("None"),
+	/**
+	 * Only show subtitles when the current audio stream is in a different language.
+	 */
 	@SerialName("Smart")
 	SMART("Smart"),
 	;

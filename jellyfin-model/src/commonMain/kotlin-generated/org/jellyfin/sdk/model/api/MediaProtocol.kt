@@ -10,22 +10,46 @@ import kotlin.requireNotNull
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/**
+ * The protocol used to access a media source.
+ */
 @Serializable
 public enum class MediaProtocol(
 	public val serialName: String,
 ) {
+	/**
+	 * Local filesystem protocol.
+	 */
 	@SerialName("File")
 	FILE("File"),
+	/**
+	 * Hypertext Transfer Protocol.
+	 */
 	@SerialName("Http")
 	HTTP("Http"),
+	/**
+	 * Real-Time Messaging Protocol.
+	 */
 	@SerialName("Rtmp")
 	RTMP("Rtmp"),
+	/**
+	 * Real-Time Streaming Protocol.
+	 */
 	@SerialName("Rtsp")
 	RTSP("Rtsp"),
+	/**
+	 * User Datagram Protocol.
+	 */
 	@SerialName("Udp")
 	UDP("Udp"),
+	/**
+	 * Real-time Transport Protocol.
+	 */
 	@SerialName("Rtp")
 	RTP("Rtp"),
+	/**
+	 * File Transfer Protocol.
+	 */
 	@SerialName("Ftp")
 	FTP("Ftp"),
 	;

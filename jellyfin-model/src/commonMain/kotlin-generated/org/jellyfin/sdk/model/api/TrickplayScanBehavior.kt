@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class TrickplayScanBehavior(
 	public val serialName: String,
 ) {
+	/**
+	 * Starts generation, only return once complete.
+	 */
 	@SerialName("Blocking")
 	BLOCKING("Blocking"),
+	/**
+	 * Start generation, return immediately.
+	 */
 	@SerialName("NonBlocking")
 	NON_BLOCKING("NonBlocking"),
 	;

@@ -17,16 +17,34 @@ import kotlinx.serialization.Serializable
 public enum class MediaSegmentType(
 	public val serialName: String,
 ) {
+	/**
+	 * Default media type or custom one.
+	 */
 	@SerialName("Unknown")
 	UNKNOWN("Unknown"),
+	/**
+	 * Commercial.
+	 */
 	@SerialName("Commercial")
 	COMMERCIAL("Commercial"),
+	/**
+	 * Preview.
+	 */
 	@SerialName("Preview")
 	PREVIEW("Preview"),
+	/**
+	 * Recap.
+	 */
 	@SerialName("Recap")
 	RECAP("Recap"),
+	/**
+	 * Outro.
+	 */
 	@SerialName("Outro")
 	OUTRO("Outro"),
+	/**
+	 * Intro.
+	 */
 	@SerialName("Intro")
 	INTRO("Intro"),
 	;

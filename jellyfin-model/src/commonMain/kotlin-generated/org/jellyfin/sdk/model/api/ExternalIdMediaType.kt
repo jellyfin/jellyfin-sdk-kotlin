@@ -17,32 +17,74 @@ import kotlinx.serialization.Serializable
 public enum class ExternalIdMediaType(
 	public val serialName: String,
 ) {
+	/**
+	 * A music album.
+	 */
 	@SerialName("Album")
 	ALBUM("Album"),
+	/**
+	 * The artist of a music album.
+	 */
 	@SerialName("AlbumArtist")
 	ALBUM_ARTIST("AlbumArtist"),
+	/**
+	 * The artist of a media item.
+	 */
 	@SerialName("Artist")
 	ARTIST("Artist"),
+	/**
+	 * A boxed set of media.
+	 */
 	@SerialName("BoxSet")
 	BOX_SET("BoxSet"),
+	/**
+	 * A series episode.
+	 */
 	@SerialName("Episode")
 	EPISODE("Episode"),
+	/**
+	 * A movie.
+	 */
 	@SerialName("Movie")
 	MOVIE("Movie"),
+	/**
+	 * An alternative artist apart from the main artist.
+	 */
 	@SerialName("OtherArtist")
 	OTHER_ARTIST("OtherArtist"),
+	/**
+	 * A person.
+	 */
 	@SerialName("Person")
 	PERSON("Person"),
+	/**
+	 * A release group.
+	 */
 	@SerialName("ReleaseGroup")
 	RELEASE_GROUP("ReleaseGroup"),
+	/**
+	 * A single season of a series.
+	 */
 	@SerialName("Season")
 	SEASON("Season"),
+	/**
+	 * A series.
+	 */
 	@SerialName("Series")
 	SERIES("Series"),
+	/**
+	 * A music track.
+	 */
 	@SerialName("Track")
 	TRACK("Track"),
+	/**
+	 * A book.
+	 */
 	@SerialName("Book")
 	BOOK("Book"),
+	/**
+	 * A music recording.
+	 */
 	@SerialName("Recording")
 	RECORDING("Recording"),
 	;

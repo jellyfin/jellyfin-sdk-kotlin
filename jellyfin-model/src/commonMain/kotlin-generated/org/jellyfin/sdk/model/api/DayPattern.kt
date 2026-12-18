@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class DayPattern(
 	public val serialName: String,
 ) {
+	/**
+	 * Every day.
+	 */
 	@SerialName("Daily")
 	DAILY("Daily"),
+	/**
+	 * Monday through Friday.
+	 */
 	@SerialName("Weekdays")
 	WEEKDAYS("Weekdays"),
+	/**
+	 * Saturday and Sunday.
+	 */
 	@SerialName("Weekends")
 	WEEKENDS("Weekends"),
 	;

@@ -17,18 +17,39 @@ import kotlinx.serialization.Serializable
 public enum class ActivityLogSortBy(
 	public val serialName: String,
 ) {
+	/**
+	 * Sort by name.
+	 */
 	@SerialName("Name")
 	NAME("Name"),
+	/**
+	 * Sort by overview.
+	 */
 	@SerialName("Overiew")
 	OVERIEW("Overiew"),
+	/**
+	 * Sort by short overview.
+	 */
 	@SerialName("ShortOverview")
 	SHORT_OVERVIEW("ShortOverview"),
+	/**
+	 * Sort by type.
+	 */
 	@SerialName("Type")
 	TYPE("Type"),
+	/**
+	 * Sort by date.
+	 */
 	@SerialName("DateCreated")
 	DATE_CREATED("DateCreated"),
+	/**
+	 * Sort by username.
+	 */
 	@SerialName("Username")
 	USERNAME("Username"),
+	/**
+	 * Sort by severity.
+	 */
 	@SerialName("LogSeverity")
 	LOG_SEVERITY("LogSeverity"),
 	;

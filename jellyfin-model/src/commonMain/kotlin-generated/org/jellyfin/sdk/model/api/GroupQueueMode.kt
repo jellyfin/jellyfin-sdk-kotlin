@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class GroupQueueMode(
 	public val serialName: String,
 ) {
+	/**
+	 * Insert items at the end of the queue.
+	 */
 	@SerialName("Queue")
 	QUEUE("Queue"),
+	/**
+	 * Insert items after the currently playing item.
+	 */
 	@SerialName("QueueNext")
 	QUEUE_NEXT("QueueNext"),
 	;

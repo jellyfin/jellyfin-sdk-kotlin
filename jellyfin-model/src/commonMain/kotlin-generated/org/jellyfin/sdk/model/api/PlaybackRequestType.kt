@@ -17,38 +17,89 @@ import kotlinx.serialization.Serializable
 public enum class PlaybackRequestType(
 	public val serialName: String,
 ) {
+	/**
+	 * A user is setting a new playlist.
+	 */
 	@SerialName("Play")
 	PLAY("Play"),
+	/**
+	 * A user is changing the playlist item.
+	 */
 	@SerialName("SetPlaylistItem")
 	SET_PLAYLIST_ITEM("SetPlaylistItem"),
+	/**
+	 * A user is removing items from the playlist.
+	 */
 	@SerialName("RemoveFromPlaylist")
 	REMOVE_FROM_PLAYLIST("RemoveFromPlaylist"),
+	/**
+	 * A user is moving an item in the playlist.
+	 */
 	@SerialName("MovePlaylistItem")
 	MOVE_PLAYLIST_ITEM("MovePlaylistItem"),
+	/**
+	 * A user is adding items to the playlist.
+	 */
 	@SerialName("Queue")
 	QUEUE("Queue"),
+	/**
+	 * A user is requesting an unpause command for the group.
+	 */
 	@SerialName("Unpause")
 	UNPAUSE("Unpause"),
+	/**
+	 * A user is requesting a pause command for the group.
+	 */
 	@SerialName("Pause")
 	PAUSE("Pause"),
+	/**
+	 * A user is requesting a stop command for the group.
+	 */
 	@SerialName("Stop")
 	STOP("Stop"),
+	/**
+	 * A user is requesting a seek command for the group.
+	 */
 	@SerialName("Seek")
 	SEEK("Seek"),
+	/**
+	 * A user is signaling that playback is buffering.
+	 */
 	@SerialName("Buffer")
 	BUFFER("Buffer"),
+	/**
+	 * A user is signaling that playback resumed.
+	 */
 	@SerialName("Ready")
 	READY("Ready"),
+	/**
+	 * A user is requesting next item in playlist.
+	 */
 	@SerialName("NextItem")
 	NEXT_ITEM("NextItem"),
+	/**
+	 * A user is requesting previous item in playlist.
+	 */
 	@SerialName("PreviousItem")
 	PREVIOUS_ITEM("PreviousItem"),
+	/**
+	 * A user is setting the repeat mode.
+	 */
 	@SerialName("SetRepeatMode")
 	SET_REPEAT_MODE("SetRepeatMode"),
+	/**
+	 * A user is setting the shuffle mode.
+	 */
 	@SerialName("SetShuffleMode")
 	SET_SHUFFLE_MODE("SetShuffleMode"),
+	/**
+	 * A user is reporting their ping.
+	 */
 	@SerialName("Ping")
 	PING("Ping"),
+	/**
+	 * A user is requesting to be ignored on group wait.
+	 */
 	@SerialName("IgnoreWait")
 	IGNORE_WAIT("IgnoreWait"),
 	;

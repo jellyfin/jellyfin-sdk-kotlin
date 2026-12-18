@@ -17,24 +17,54 @@ import kotlinx.serialization.Serializable
 public enum class DynamicDayOfWeek(
 	public val serialName: String,
 ) {
+	/**
+	 * Sunday.
+	 */
 	@SerialName("Sunday")
 	SUNDAY("Sunday"),
+	/**
+	 * Monday.
+	 */
 	@SerialName("Monday")
 	MONDAY("Monday"),
+	/**
+	 * Tuesday.
+	 */
 	@SerialName("Tuesday")
 	TUESDAY("Tuesday"),
+	/**
+	 * Wednesday.
+	 */
 	@SerialName("Wednesday")
 	WEDNESDAY("Wednesday"),
+	/**
+	 * Thursday.
+	 */
 	@SerialName("Thursday")
 	THURSDAY("Thursday"),
+	/**
+	 * Friday.
+	 */
 	@SerialName("Friday")
 	FRIDAY("Friday"),
+	/**
+	 * Saturday.
+	 */
 	@SerialName("Saturday")
 	SATURDAY("Saturday"),
+	/**
+	 * All days of the week.
+	 */
 	@SerialName("Everyday")
 	EVERYDAY("Everyday"),
+	/**
+	 * A week day, or Monday-Friday.
+	 */
 	@SerialName("Weekday")
 	WEEKDAY("Weekday"),
+	/**
+	 * Saturday and Sunday.
+	 */
 	@SerialName("Weekend")
 	WEEKEND("Weekend"),
 	;

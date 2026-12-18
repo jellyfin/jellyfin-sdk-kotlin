@@ -17,22 +17,49 @@ import kotlinx.serialization.Serializable
 public enum class ItemFilter(
 	public val serialName: String,
 ) {
+	/**
+	 * The item is a folder.
+	 */
 	@SerialName("IsFolder")
 	IS_FOLDER("IsFolder"),
+	/**
+	 * The item is not folder.
+	 */
 	@SerialName("IsNotFolder")
 	IS_NOT_FOLDER("IsNotFolder"),
+	/**
+	 * The item is unplayed.
+	 */
 	@SerialName("IsUnplayed")
 	IS_UNPLAYED("IsUnplayed"),
+	/**
+	 * The item is played.
+	 */
 	@SerialName("IsPlayed")
 	IS_PLAYED("IsPlayed"),
+	/**
+	 * The item is a favorite.
+	 */
 	@SerialName("IsFavorite")
 	IS_FAVORITE("IsFavorite"),
+	/**
+	 * The item is resumable.
+	 */
 	@SerialName("IsResumable")
 	IS_RESUMABLE("IsResumable"),
+	/**
+	 * The likes.
+	 */
 	@SerialName("Likes")
 	LIKES("Likes"),
+	/**
+	 * The dislikes.
+	 */
 	@SerialName("Dislikes")
 	DISLIKES("Dislikes"),
+	/**
+	 * The is favorite or likes.
+	 */
 	@SerialName("IsFavoriteOrLikes")
 	IS_FAVORITE_OR_LIKES("IsFavoriteOrLikes"),
 	;

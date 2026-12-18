@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class PlayMethod(
 	public val serialName: String,
 ) {
+	/**
+	 * The media is transcoded before it is sent to the client.
+	 */
 	@SerialName("Transcode")
 	TRANSCODE("Transcode"),
+	/**
+	 * The media is remuxed into a compatible container but the streams are not re-encoded.
+	 */
 	@SerialName("DirectStream")
 	DIRECT_STREAM("DirectStream"),
+	/**
+	 * The media is sent to the client as-is.
+	 */
 	@SerialName("DirectPlay")
 	DIRECT_PLAY("DirectPlay"),
 	;

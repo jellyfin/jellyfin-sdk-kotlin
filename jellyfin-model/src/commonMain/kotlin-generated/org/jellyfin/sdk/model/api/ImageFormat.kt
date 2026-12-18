@@ -17,16 +17,34 @@ import kotlinx.serialization.Serializable
 public enum class ImageFormat(
 	public val serialName: String,
 ) {
+	/**
+	 * BMP format.
+	 */
 	@SerialName("Bmp")
 	BMP("Bmp"),
+	/**
+	 * GIF format.
+	 */
 	@SerialName("Gif")
 	GIF("Gif"),
+	/**
+	 * JPG format.
+	 */
 	@SerialName("Jpg")
 	JPG("Jpg"),
+	/**
+	 * PNG format.
+	 */
 	@SerialName("Png")
 	PNG("Png"),
+	/**
+	 * WEBP format.
+	 */
 	@SerialName("Webp")
 	WEBP("Webp"),
+	/**
+	 * SVG format.
+	 */
 	@SerialName("Svg")
 	SVG("Svg"),
 	;

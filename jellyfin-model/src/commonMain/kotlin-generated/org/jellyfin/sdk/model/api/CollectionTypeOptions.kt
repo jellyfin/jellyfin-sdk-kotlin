@@ -17,20 +17,44 @@ import kotlinx.serialization.Serializable
 public enum class CollectionTypeOptions(
 	public val serialName: String,
 ) {
+	/**
+	 * Movies.
+	 */
 	@SerialName("movies")
 	MOVIES("movies"),
+	/**
+	 * TV Shows.
+	 */
 	@SerialName("tvshows")
 	TVSHOWS("tvshows"),
+	/**
+	 * Music.
+	 */
 	@SerialName("music")
 	MUSIC("music"),
+	/**
+	 * Music Videos.
+	 */
 	@SerialName("musicvideos")
 	MUSICVIDEOS("musicvideos"),
+	/**
+	 * Home Videos (and Photos).
+	 */
 	@SerialName("homevideos")
 	HOMEVIDEOS("homevideos"),
+	/**
+	 * Box Sets.
+	 */
 	@SerialName("boxsets")
 	BOXSETS("boxsets"),
+	/**
+	 * Books.
+	 */
 	@SerialName("books")
 	BOOKS("books"),
+	/**
+	 * Mixed Movies and TV Shows.
+	 */
 	@SerialName("mixed")
 	MIXED("mixed"),
 	;

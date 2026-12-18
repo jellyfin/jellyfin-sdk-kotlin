@@ -17,12 +17,24 @@ import kotlinx.serialization.Serializable
 public enum class VideoType(
 	public val serialName: String,
 ) {
+	/**
+	 * The video file.
+	 */
 	@SerialName("VideoFile")
 	VIDEO_FILE("VideoFile"),
+	/**
+	 * The iso.
+	 */
 	@SerialName("Iso")
 	ISO("Iso"),
+	/**
+	 * The DVD.
+	 */
 	@SerialName("Dvd")
 	DVD("Dvd"),
+	/**
+	 * The blu ray.
+	 */
 	@SerialName("BluRay")
 	BLU_RAY("BluRay"),
 	;

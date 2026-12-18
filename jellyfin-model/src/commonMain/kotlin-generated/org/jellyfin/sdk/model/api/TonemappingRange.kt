@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class TonemappingRange(
 	public val serialName: String,
 ) {
+	/**
+	 * Auto.
+	 */
 	@SerialName("auto")
 	AUTO("auto"),
+	/**
+	 * TV.
+	 */
 	@SerialName("tv")
 	TV("tv"),
+	/**
+	 * PC.
+	 */
 	@SerialName("pc")
 	PC("pc"),
 	;

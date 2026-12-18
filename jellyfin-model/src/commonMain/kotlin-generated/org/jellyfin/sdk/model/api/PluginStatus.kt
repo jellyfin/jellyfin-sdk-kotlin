@@ -5,6 +5,7 @@
 // Please read the README.md file in the openapi-generator module for additional information.
 package org.jellyfin.sdk.model.api
 
+import kotlin.Deprecated
 import kotlin.String
 import kotlin.requireNotNull
 import kotlinx.serialization.SerialName
@@ -17,20 +18,49 @@ import kotlinx.serialization.Serializable
 public enum class PluginStatus(
 	public val serialName: String,
 ) {
+	/**
+	 * This plugin is currently running.
+	 */
 	@SerialName("Active")
 	ACTIVE("Active"),
+	/**
+	 * This plugin requires a restart in order for it to load. This is a memory only status.
+	 * The actual status of the plugin after reload is present in the manifest.
+	 * eg. A disabled plugin will still be active until the next restart, and so will have a memory status of Restart,
+	 * but a disk manifest status of Disabled.
+	 */
 	@SerialName("Restart")
 	RESTART("Restart"),
+	/**
+	 * An attempt to remove this plugin from disk will happen at every restart.
+	 * It will not be loaded, if unable to do so.
+	 */
 	@SerialName("Deleted")
 	DELETED("Deleted"),
+	/**
+	 * This plugin has been superseded by another version.
+	 */
 	@SerialName("Superseded")
 	SUPERSEDED("Superseded"),
+	/**
+	 * This plugin has been superseded by another version.
+	 */
+	@Deprecated("This member is deprecated and may be removed in the future")
 	@SerialName("Superceded")
 	SUPERCEDED("Superceded"),
+	/**
+	 * This plugin caused an error when instantiated (either DI loop, or exception).
+	 */
 	@SerialName("Malfunctioned")
 	MALFUNCTIONED("Malfunctioned"),
+	/**
+	 * This plugin does not meet the TargetAbi requirements.
+	 */
 	@SerialName("NotSupported")
 	NOT_SUPPORTED("NotSupported"),
+	/**
+	 * This plugin has been marked as disabled.
+	 */
 	@SerialName("Disabled")
 	DISABLED("Disabled"),
 	;

@@ -10,18 +10,36 @@ import kotlin.requireNotNull
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/**
+ * The 3D video layout format.
+ */
 @Serializable
 public enum class Video3dFormat(
 	public val serialName: String,
 ) {
+	/**
+	 * Half side-by-side format.
+	 */
 	@SerialName("HalfSideBySide")
 	HALF_SIDE_BY_SIDE("HalfSideBySide"),
+	/**
+	 * Full side-by-side format.
+	 */
 	@SerialName("FullSideBySide")
 	FULL_SIDE_BY_SIDE("FullSideBySide"),
+	/**
+	 * Full top-and-bottom format.
+	 */
 	@SerialName("FullTopAndBottom")
 	FULL_TOP_AND_BOTTOM("FullTopAndBottom"),
+	/**
+	 * Half top-and-bottom format.
+	 */
 	@SerialName("HalfTopAndBottom")
 	HALF_TOP_AND_BOTTOM("HalfTopAndBottom"),
+	/**
+	 * Multiview Video Coding format.
+	 */
 	@SerialName("MVC")
 	MVC("MVC"),
 	;

@@ -10,14 +10,26 @@ import kotlin.requireNotNull
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/**
+ * The media type of a channel.
+ */
 @Serializable
 public enum class ChannelMediaType(
 	public val serialName: String,
 ) {
+	/**
+	 * An audio channel.
+	 */
 	@SerialName("Audio")
 	AUDIO("Audio"),
+	/**
+	 * A video channel.
+	 */
 	@SerialName("Video")
 	VIDEO("Video"),
+	/**
+	 * A photo channel.
+	 */
 	@SerialName("Photo")
 	PHOTO("Photo"),
 	;

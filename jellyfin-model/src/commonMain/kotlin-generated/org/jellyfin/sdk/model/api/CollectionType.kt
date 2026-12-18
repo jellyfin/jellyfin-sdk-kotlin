@@ -17,30 +17,69 @@ import kotlinx.serialization.Serializable
 public enum class CollectionType(
 	public val serialName: String,
 ) {
+	/**
+	 * Unknown collection.
+	 */
 	@SerialName("unknown")
 	UNKNOWN("unknown"),
+	/**
+	 * Movies collection.
+	 */
 	@SerialName("movies")
 	MOVIES("movies"),
+	/**
+	 * Tv shows collection.
+	 */
 	@SerialName("tvshows")
 	TVSHOWS("tvshows"),
+	/**
+	 * Music collection.
+	 */
 	@SerialName("music")
 	MUSIC("music"),
+	/**
+	 * Music videos collection.
+	 */
 	@SerialName("musicvideos")
 	MUSICVIDEOS("musicvideos"),
+	/**
+	 * Trailers collection.
+	 */
 	@SerialName("trailers")
 	TRAILERS("trailers"),
+	/**
+	 * Home videos collection.
+	 */
 	@SerialName("homevideos")
 	HOMEVIDEOS("homevideos"),
+	/**
+	 * Box sets collection.
+	 */
 	@SerialName("boxsets")
 	BOXSETS("boxsets"),
+	/**
+	 * Books collection.
+	 */
 	@SerialName("books")
 	BOOKS("books"),
+	/**
+	 * Photos collection.
+	 */
 	@SerialName("photos")
 	PHOTOS("photos"),
+	/**
+	 * Live tv collection.
+	 */
 	@SerialName("livetv")
 	LIVETV("livetv"),
+	/**
+	 * Playlists collection.
+	 */
 	@SerialName("playlists")
 	PLAYLISTS("playlists"),
+	/**
+	 * Folders collection.
+	 */
 	@SerialName("folders")
 	FOLDERS("folders"),
 	;

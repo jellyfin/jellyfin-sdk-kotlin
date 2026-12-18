@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class GroupRepeatMode(
 	public val serialName: String,
 ) {
+	/**
+	 * Repeat one item only.
+	 */
 	@SerialName("RepeatOne")
 	REPEAT_ONE("RepeatOne"),
+	/**
+	 * Cycle the playlist.
+	 */
 	@SerialName("RepeatAll")
 	REPEAT_ALL("RepeatAll"),
+	/**
+	 * Do not repeat.
+	 */
 	@SerialName("RepeatNone")
 	REPEAT_NONE("RepeatNone"),
 	;

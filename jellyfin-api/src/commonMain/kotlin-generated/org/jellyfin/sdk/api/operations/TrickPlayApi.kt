@@ -19,13 +19,13 @@ public class TrickPlayApi(
 	private val api: ApiClient,
 ) : Api {
 	/**
-	 * Gets an image tiles playlist for trickplay.
+	 * Gets an image tiles playlist for trick play.
 	 *
 	 * @param itemId The item id.
 	 * @param width The width of a single tile.
 	 * @param mediaSourceId The media version id, if using an alternate version.
 	 */
-	public suspend fun getTrickplayHlsPlaylist(
+	public suspend fun getTrickPlayHlsPlaylist(
 		itemId: UUID,
 		width: Int,
 		mediaSourceId: UUID? = null,
@@ -38,18 +38,18 @@ public class TrickPlayApi(
 			put("mediaSourceId", mediaSourceId)
 		}
 		val data = null
-		val response = api.`get`<ByteArray>("/Videos/{itemId}/Trickplay/{width}/tiles.m3u8", pathParameters, queryParameters, data)
+		val response = api.`get`<ByteArray>("/Videos/{itemId}/TrickPlay/{width}/tiles.m3u8", pathParameters, queryParameters, data)
 		return response
 	}
 
 	/**
-	 * Gets an image tiles playlist for trickplay.
+	 * Gets an image tiles playlist for trick play.
 	 *
 	 * @param itemId The item id.
 	 * @param width The width of a single tile.
 	 * @param mediaSourceId The media version id, if using an alternate version.
 	 */
-	public fun getTrickplayHlsPlaylistUrl(
+	public fun getTrickPlayHlsPlaylistUrl(
 		itemId: UUID,
 		width: Int,
 		mediaSourceId: UUID? = null,
@@ -61,18 +61,18 @@ public class TrickPlayApi(
 		val queryParameters = buildMap<String, Any?>(1) {
 			put("mediaSourceId", mediaSourceId)
 		}
-		return api.createUrl("/Videos/{itemId}/Trickplay/{width}/tiles.m3u8", pathParameters, queryParameters)
+		return api.createUrl("/Videos/{itemId}/TrickPlay/{width}/tiles.m3u8", pathParameters, queryParameters)
 	}
 
 	/**
-	 * Gets a trickplay tile image.
+	 * Gets a trick play tile image.
 	 *
 	 * @param itemId The item id.
 	 * @param width The width of a single tile.
 	 * @param index The index of the desired tile.
 	 * @param mediaSourceId The media version id, if using an alternate version.
 	 */
-	public suspend fun getTrickplayTileImage(
+	public suspend fun getTrickPlayTileImage(
 		itemId: UUID,
 		width: Int,
 		index: Int,
@@ -87,19 +87,19 @@ public class TrickPlayApi(
 			put("mediaSourceId", mediaSourceId)
 		}
 		val data = null
-		val response = api.`get`<ByteArray>("/Videos/{itemId}/Trickplay/{width}/{index}.jpg", pathParameters, queryParameters, data)
+		val response = api.`get`<ByteArray>("/Videos/{itemId}/TrickPlay/{width}/{index}.jpg", pathParameters, queryParameters, data)
 		return response
 	}
 
 	/**
-	 * Gets a trickplay tile image.
+	 * Gets a trick play tile image.
 	 *
 	 * @param itemId The item id.
 	 * @param width The width of a single tile.
 	 * @param index The index of the desired tile.
 	 * @param mediaSourceId The media version id, if using an alternate version.
 	 */
-	public fun getTrickplayTileImageUrl(
+	public fun getTrickPlayTileImageUrl(
 		itemId: UUID,
 		width: Int,
 		index: Int,
@@ -113,6 +113,6 @@ public class TrickPlayApi(
 		val queryParameters = buildMap<String, Any?>(1) {
 			put("mediaSourceId", mediaSourceId)
 		}
-		return api.createUrl("/Videos/{itemId}/Trickplay/{width}/{index}.jpg", pathParameters, queryParameters)
+		return api.createUrl("/Videos/{itemId}/TrickPlay/{width}/{index}.jpg", pathParameters, queryParameters)
 	}
 }

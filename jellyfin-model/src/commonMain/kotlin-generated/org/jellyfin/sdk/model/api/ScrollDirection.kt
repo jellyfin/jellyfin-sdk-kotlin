@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class ScrollDirection(
 	public val serialName: String,
 ) {
+	/**
+	 * Horizontal scrolling direction.
+	 */
 	@SerialName("Horizontal")
 	HORIZONTAL("Horizontal"),
+	/**
+	 * Vertical scrolling direction.
+	 */
 	@SerialName("Vertical")
 	VERTICAL("Vertical"),
 	;

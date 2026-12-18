@@ -10,20 +10,41 @@ import kotlin.requireNotNull
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/**
+ * The type of recommendation reason for an item.
+ */
 @Serializable
 public enum class RecommendationType(
 	public val serialName: String,
 ) {
+	/**
+	 * The item is similar to a recently played item.
+	 */
 	@SerialName("SimilarToRecentlyPlayed")
 	SIMILAR_TO_RECENTLY_PLAYED("SimilarToRecentlyPlayed"),
+	/**
+	 * The item is similar to a liked item.
+	 */
 	@SerialName("SimilarToLikedItem")
 	SIMILAR_TO_LIKED_ITEM("SimilarToLikedItem"),
+	/**
+	 * The item has a director in common with a recently played item.
+	 */
 	@SerialName("HasDirectorFromRecentlyPlayed")
 	HAS_DIRECTOR_FROM_RECENTLY_PLAYED("HasDirectorFromRecentlyPlayed"),
+	/**
+	 * The item has an actor in common with a recently played item.
+	 */
 	@SerialName("HasActorFromRecentlyPlayed")
 	HAS_ACTOR_FROM_RECENTLY_PLAYED("HasActorFromRecentlyPlayed"),
+	/**
+	 * The item has a director that the user liked.
+	 */
 	@SerialName("HasLikedDirector")
 	HAS_LIKED_DIRECTOR("HasLikedDirector"),
+	/**
+	 * The item has an actor that the user liked.
+	 */
 	@SerialName("HasLikedActor")
 	HAS_LIKED_ACTOR("HasLikedActor"),
 	;

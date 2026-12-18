@@ -636,6 +636,11 @@ public data class BaseItemDto(
 	@SerialName("ChannelType")
 	public val channelType: ChannelType? = null,
 	/**
+	 * The number of streams currently open on the channel, including playback and active recordings.
+	 */
+	@SerialName("ActiveStreamCount")
+	public val activeStreamCount: Int? = null,
+	/**
 	 * The audio.
 	 */
 	@SerialName("Audio")

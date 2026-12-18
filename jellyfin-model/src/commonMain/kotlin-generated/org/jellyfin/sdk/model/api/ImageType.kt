@@ -5,6 +5,7 @@
 // Please read the README.md file in the openapi-generator module for additional information.
 package org.jellyfin.sdk.model.api
 
+import kotlin.Deprecated
 import kotlin.String
 import kotlin.requireNotNull
 import kotlinx.serialization.SerialName
@@ -17,30 +18,70 @@ import kotlinx.serialization.Serializable
 public enum class ImageType(
 	public val serialName: String,
 ) {
+	/**
+	 * The primary.
+	 */
 	@SerialName("Primary")
 	PRIMARY("Primary"),
+	/**
+	 * The art.
+	 */
 	@SerialName("Art")
 	ART("Art"),
+	/**
+	 * The backdrop.
+	 */
 	@SerialName("Backdrop")
 	BACKDROP("Backdrop"),
+	/**
+	 * The banner.
+	 */
 	@SerialName("Banner")
 	BANNER("Banner"),
+	/**
+	 * The logo.
+	 */
 	@SerialName("Logo")
 	LOGO("Logo"),
+	/**
+	 * The thumb.
+	 */
 	@SerialName("Thumb")
 	THUMB("Thumb"),
+	/**
+	 * The disc.
+	 */
 	@SerialName("Disc")
 	DISC("Disc"),
+	/**
+	 * The box.
+	 */
 	@SerialName("Box")
 	BOX("Box"),
+	/**
+	 * The screenshot.
+	 */
+	@Deprecated("This member is deprecated and may be removed in the future")
 	@SerialName("Screenshot")
 	SCREENSHOT("Screenshot"),
+	/**
+	 * The menu.
+	 */
 	@SerialName("Menu")
 	MENU("Menu"),
+	/**
+	 * The chapter image.
+	 */
 	@SerialName("Chapter")
 	CHAPTER("Chapter"),
+	/**
+	 * The box rear.
+	 */
 	@SerialName("BoxRear")
 	BOX_REAR("BoxRear"),
+	/**
+	 * The user profile image.
+	 */
 	@SerialName("Profile")
 	PROFILE("Profile"),
 	;

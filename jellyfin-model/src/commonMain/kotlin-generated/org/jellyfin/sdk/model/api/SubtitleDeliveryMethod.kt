@@ -17,14 +17,29 @@ import kotlinx.serialization.Serializable
 public enum class SubtitleDeliveryMethod(
 	public val serialName: String,
 ) {
+	/**
+	 * Burn the subtitles in the video track.
+	 */
 	@SerialName("Encode")
 	ENCODE("Encode"),
+	/**
+	 * Embed the subtitles in the file or stream.
+	 */
 	@SerialName("Embed")
 	EMBED("Embed"),
+	/**
+	 * Serve the subtitles as an external file.
+	 */
 	@SerialName("External")
 	EXTERNAL("External"),
+	/**
+	 * Serve the subtitles as a separate HLS stream.
+	 */
 	@SerialName("Hls")
 	HLS("Hls"),
+	/**
+	 * Drop the subtitle.
+	 */
 	@SerialName("Drop")
 	DROP("Drop"),
 	;

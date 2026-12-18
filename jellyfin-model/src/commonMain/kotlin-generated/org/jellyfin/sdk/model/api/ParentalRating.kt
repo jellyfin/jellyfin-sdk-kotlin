@@ -5,6 +5,7 @@
 // Please read the README.md file in the openapi-generator module for additional information.
 package org.jellyfin.sdk.model.api
 
+import kotlin.Deprecated
 import kotlin.Int
 import kotlin.String
 import kotlinx.serialization.SerialName
@@ -23,6 +24,7 @@ public data class ParentalRating(
 	/**
 	 * The value.
 	 */
+	@Deprecated("This member is deprecated and may be removed in the future")
 	@SerialName("Value")
 	public val `value`: Int? = null,
 	/**

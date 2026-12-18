@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class EncodingContext(
 	public val serialName: String,
 ) {
+	/**
+	 * The media is transcoded on the fly and delivered as a stream.
+	 */
 	@SerialName("Streaming")
 	STREAMING("Streaming"),
+	/**
+	 * The media is transcoded to a static file.
+	 */
 	@SerialName("Static")
 	STATIC("Static"),
 	;

@@ -17,24 +17,54 @@ import kotlinx.serialization.Serializable
 public enum class PlayQueueUpdateReason(
 	public val serialName: String,
 ) {
+	/**
+	 * A user is requesting to play a new playlist.
+	 */
 	@SerialName("NewPlaylist")
 	NEW_PLAYLIST("NewPlaylist"),
+	/**
+	 * A user is changing the playing item.
+	 */
 	@SerialName("SetCurrentItem")
 	SET_CURRENT_ITEM("SetCurrentItem"),
+	/**
+	 * A user is removing items from the playlist.
+	 */
 	@SerialName("RemoveItems")
 	REMOVE_ITEMS("RemoveItems"),
+	/**
+	 * A user is moving an item in the playlist.
+	 */
 	@SerialName("MoveItem")
 	MOVE_ITEM("MoveItem"),
+	/**
+	 * A user is adding items the queue.
+	 */
 	@SerialName("Queue")
 	QUEUE("Queue"),
+	/**
+	 * A user is adding items to the queue, after the currently playing item.
+	 */
 	@SerialName("QueueNext")
 	QUEUE_NEXT("QueueNext"),
+	/**
+	 * A user is requesting the next item in queue.
+	 */
 	@SerialName("NextItem")
 	NEXT_ITEM("NextItem"),
+	/**
+	 * A user is requesting the previous item in queue.
+	 */
 	@SerialName("PreviousItem")
 	PREVIOUS_ITEM("PreviousItem"),
+	/**
+	 * A user is changing repeat mode.
+	 */
 	@SerialName("RepeatMode")
 	REPEAT_MODE("RepeatMode"),
+	/**
+	 * A user is changing shuffle mode.
+	 */
 	@SerialName("ShuffleMode")
 	SHUFFLE_MODE("ShuffleMode"),
 	;

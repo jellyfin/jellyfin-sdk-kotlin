@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class PlaybackErrorCode(
 	public val serialName: String,
 ) {
+	/**
+	 * Playback of the item is not allowed.
+	 */
 	@SerialName("NotAllowed")
 	NOT_ALLOWED("NotAllowed"),
+	/**
+	 * No stream compatible with the device profile was found.
+	 */
 	@SerialName("NoCompatibleStream")
 	NO_COMPATIBLE_STREAM("NoCompatibleStream"),
+	/**
+	 * The rate limit has been exceeded.
+	 */
 	@SerialName("RateLimitExceeded")
 	RATE_LIMIT_EXCEEDED("RateLimitExceeded"),
 	;

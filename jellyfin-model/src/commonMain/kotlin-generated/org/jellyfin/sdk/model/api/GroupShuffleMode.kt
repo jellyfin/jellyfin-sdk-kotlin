@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class GroupShuffleMode(
 	public val serialName: String,
 ) {
+	/**
+	 * Sorted playlist.
+	 */
 	@SerialName("Sorted")
 	SORTED("Sorted"),
+	/**
+	 * Shuffled playlist.
+	 */
 	@SerialName("Shuffle")
 	SHUFFLE("Shuffle"),
 	;
