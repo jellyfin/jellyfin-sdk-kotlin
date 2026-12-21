@@ -1,5 +1,6 @@
 package org.jellyfin.sdk.api.sockets
 
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -7,9 +8,14 @@ import kotlinx.coroutines.flow.StateFlow
  */
 public interface SocketConnection {
 	/**
-	 * State of the connection. Includes received messages.
+	 * State of the connection.
 	 */
-	public val state: StateFlow<SocketConnectionState>
+	public val state: StateFlow<SocketApiState>
+
+	/**
+	 * Incoming messages in receive order. Only supports a single consumer.
+	 */
+	public val messages: Flow<String>
 
 	/**
 	 * Connect to [url]. If there is an existing connection it should be automatically disconnected. After a connection
