@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -200,16 +201,20 @@ public class DefaultSocketApi(
 		logger.debug { "Subscription count changed to $_subscriptionCount" }
 
 		// Send start messages
+		val startJobs = mutableListOf<Job>()
 		for (type in subscriptionTypes) {
 			val currentUsage = _currentSubscriptionTypes.getOrDefault(type, 0)
 			if (currentUsage == 0 && state.value == SocketApiState.Connected) {
-				scope.launch { publish(type.createStartMessage(SUBSCRIPTION_PERIOD)) }
+				startJobs += scope.launch { publish(type.createStartMessage(SUBSCRIPTION_PERIOD)) }
 			}
 			_currentSubscriptionTypes[type] = currentUsage + 1
 		}
 
 		// Return function to be invoked when this subscription ends
 		return suspend {
+			// Let pending start sends finish before unregistering the subscription.
+			startJobs.joinAll()
+
 			// Decrease subscription count
 			_subscriptionCount--
 			logger.info { "Subscription count changed to $_subscriptionCount" }
