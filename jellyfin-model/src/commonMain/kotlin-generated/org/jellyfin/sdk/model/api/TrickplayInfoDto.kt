@@ -10,7 +10,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * The trickplay api model.
+ * The trick play API model.
  */
 @Serializable
 public data class TrickplayInfoDto(
@@ -40,7 +40,7 @@ public data class TrickplayInfoDto(
 	@SerialName("ThumbnailCount")
 	public val thumbnailCount: Int,
 	/**
-	 * The interval in milliseconds between each trickplay thumbnail.
+	 * The interval in milliseconds between each trick play thumbnail.
 	 */
 	@SerialName("Interval")
 	public val interval: Int,

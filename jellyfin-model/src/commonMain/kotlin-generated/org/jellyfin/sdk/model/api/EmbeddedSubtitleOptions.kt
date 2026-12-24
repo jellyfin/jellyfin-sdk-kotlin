@@ -17,12 +17,24 @@ import kotlinx.serialization.Serializable
 public enum class EmbeddedSubtitleOptions(
 	public val serialName: String,
 ) {
+	/**
+	 * Allow all embedded subs.
+	 */
 	@SerialName("AllowAll")
 	ALLOW_ALL("AllowAll"),
+	/**
+	 * Allow only embedded subs that are text based.
+	 */
 	@SerialName("AllowText")
 	ALLOW_TEXT("AllowText"),
+	/**
+	 * Allow only embedded subs that are image based.
+	 */
 	@SerialName("AllowImage")
 	ALLOW_IMAGE("AllowImage"),
+	/**
+	 * Disable all embedded subs.
+	 */
 	@SerialName("AllowNone")
 	ALLOW_NONE("AllowNone"),
 	;

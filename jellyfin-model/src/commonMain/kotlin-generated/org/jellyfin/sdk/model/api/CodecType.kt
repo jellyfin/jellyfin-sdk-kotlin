@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class CodecType(
 	public val serialName: String,
 ) {
+	/**
+	 * The profile applies to a video codec.
+	 */
 	@SerialName("Video")
 	VIDEO("Video"),
+	/**
+	 * The profile applies to the audio codec of a video stream.
+	 */
 	@SerialName("VideoAudio")
 	VIDEO_AUDIO("VideoAudio"),
+	/**
+	 * The profile applies to an audio codec.
+	 */
 	@SerialName("Audio")
 	AUDIO("Audio"),
 	;

@@ -17,22 +17,49 @@ import kotlinx.serialization.Serializable
 public enum class MetadataField(
 	public val serialName: String,
 ) {
+	/**
+	 * The cast.
+	 */
 	@SerialName("Cast")
 	CAST("Cast"),
+	/**
+	 * The genres.
+	 */
 	@SerialName("Genres")
 	GENRES("Genres"),
+	/**
+	 * The production locations.
+	 */
 	@SerialName("ProductionLocations")
 	PRODUCTION_LOCATIONS("ProductionLocations"),
+	/**
+	 * The studios.
+	 */
 	@SerialName("Studios")
 	STUDIOS("Studios"),
+	/**
+	 * The tags.
+	 */
 	@SerialName("Tags")
 	TAGS("Tags"),
+	/**
+	 * The name.
+	 */
 	@SerialName("Name")
 	NAME("Name"),
+	/**
+	 * The overview.
+	 */
 	@SerialName("Overview")
 	OVERVIEW("Overview"),
+	/**
+	 * The runtime.
+	 */
 	@SerialName("Runtime")
 	RUNTIME("Runtime"),
+	/**
+	 * The official rating.
+	 */
 	@SerialName("OfficialRating")
 	OFFICIAL_RATING("OfficialRating"),
 	;

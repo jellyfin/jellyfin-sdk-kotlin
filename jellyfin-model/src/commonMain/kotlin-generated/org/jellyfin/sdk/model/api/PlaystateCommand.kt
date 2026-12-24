@@ -17,22 +17,49 @@ import kotlinx.serialization.Serializable
 public enum class PlaystateCommand(
 	public val serialName: String,
 ) {
+	/**
+	 * The stop.
+	 */
 	@SerialName("Stop")
 	STOP("Stop"),
+	/**
+	 * The pause.
+	 */
 	@SerialName("Pause")
 	PAUSE("Pause"),
+	/**
+	 * The unpause.
+	 */
 	@SerialName("Unpause")
 	UNPAUSE("Unpause"),
+	/**
+	 * The next track.
+	 */
 	@SerialName("NextTrack")
 	NEXT_TRACK("NextTrack"),
+	/**
+	 * The previous track.
+	 */
 	@SerialName("PreviousTrack")
 	PREVIOUS_TRACK("PreviousTrack"),
+	/**
+	 * The seek.
+	 */
 	@SerialName("Seek")
 	SEEK("Seek"),
+	/**
+	 * The rewind.
+	 */
 	@SerialName("Rewind")
 	REWIND("Rewind"),
+	/**
+	 * The fast forward.
+	 */
 	@SerialName("FastForward")
 	FAST_FORWARD("FastForward"),
+	/**
+	 * The play pause.
+	 */
 	@SerialName("PlayPause")
 	PLAY_PAUSE("PlayPause"),
 	;

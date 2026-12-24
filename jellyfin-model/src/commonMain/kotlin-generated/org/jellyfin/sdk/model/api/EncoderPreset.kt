@@ -17,26 +17,59 @@ import kotlinx.serialization.Serializable
 public enum class EncoderPreset(
 	public val serialName: String,
 ) {
+	/**
+	 * Auto preset.
+	 */
 	@SerialName("auto")
 	AUTO("auto"),
+	/**
+	 * Placebo preset.
+	 */
 	@SerialName("placebo")
 	PLACEBO("placebo"),
+	/**
+	 * Veryslow preset.
+	 */
 	@SerialName("veryslow")
 	VERYSLOW("veryslow"),
+	/**
+	 * Slower preset.
+	 */
 	@SerialName("slower")
 	SLOWER("slower"),
+	/**
+	 * Slow preset.
+	 */
 	@SerialName("slow")
 	SLOW("slow"),
+	/**
+	 * Medium preset.
+	 */
 	@SerialName("medium")
 	MEDIUM("medium"),
+	/**
+	 * Fast preset.
+	 */
 	@SerialName("fast")
 	FAST("fast"),
+	/**
+	 * Faster preset.
+	 */
 	@SerialName("faster")
 	FASTER("faster"),
+	/**
+	 * Veryfast preset.
+	 */
 	@SerialName("veryfast")
 	VERYFAST("veryfast"),
+	/**
+	 * Superfast preset.
+	 */
 	@SerialName("superfast")
 	SUPERFAST("superfast"),
+	/**
+	 * Ultrafast preset.
+	 */
 	@SerialName("ultrafast")
 	ULTRAFAST("ultrafast"),
 	;

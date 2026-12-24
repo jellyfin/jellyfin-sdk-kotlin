@@ -17,14 +17,29 @@ import kotlinx.serialization.Serializable
 public enum class PlayCommand(
 	public val serialName: String,
 ) {
+	/**
+	 * The play now.
+	 */
 	@SerialName("PlayNow")
 	PLAY_NOW("PlayNow"),
+	/**
+	 * The play next.
+	 */
 	@SerialName("PlayNext")
 	PLAY_NEXT("PlayNext"),
+	/**
+	 * The play last.
+	 */
 	@SerialName("PlayLast")
 	PLAY_LAST("PlayLast"),
+	/**
+	 * The play instant mix.
+	 */
 	@SerialName("PlayInstantMix")
 	PLAY_INSTANT_MIX("PlayInstantMix"),
+	/**
+	 * The play shuffle.
+	 */
 	@SerialName("PlayShuffle")
 	PLAY_SHUFFLE("PlayShuffle"),
 	;

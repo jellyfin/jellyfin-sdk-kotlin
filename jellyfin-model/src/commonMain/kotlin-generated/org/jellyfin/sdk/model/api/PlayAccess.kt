@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class PlayAccess(
 	public val serialName: String,
 ) {
+	/**
+	 * The item can be played.
+	 */
 	@SerialName("Full")
 	FULL("Full"),
+	/**
+	 * The item cannot be played.
+	 */
 	@SerialName("None")
 	NONE("None"),
 	;

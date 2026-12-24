@@ -18,6 +18,7 @@ import org.jellyfin.sdk.api.operations.DisplayPreferenceApi
 import org.jellyfin.sdk.api.operations.EnvironmentApi
 import org.jellyfin.sdk.api.operations.FilterApi
 import org.jellyfin.sdk.api.operations.GenreApi
+import org.jellyfin.sdk.api.operations.HlsSegmentApi
 import org.jellyfin.sdk.api.operations.ImageApi
 import org.jellyfin.sdk.api.operations.InstantMixApi
 import org.jellyfin.sdk.api.operations.ItemLookupApi
@@ -94,6 +95,9 @@ public val ApiClient.filterApi: FilterApi
 
 public val ApiClient.genreApi: GenreApi
 	get() = getOrCreateApi { GenreApi(it) }
+
+public val ApiClient.hlsSegmentApi: HlsSegmentApi
+	get() = getOrCreateApi { HlsSegmentApi(it) }
 
 public val ApiClient.imageApi: ImageApi
 	get() = getOrCreateApi { ImageApi(it) }

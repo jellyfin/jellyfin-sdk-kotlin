@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class TaskState(
 	public val serialName: String,
 ) {
+	/**
+	 * The idle.
+	 */
 	@SerialName("Idle")
 	IDLE("Idle"),
+	/**
+	 * The cancelling.
+	 */
 	@SerialName("Cancelling")
 	CANCELLING("Cancelling"),
+	/**
+	 * The running.
+	 */
 	@SerialName("Running")
 	RUNNING("Running"),
 	;

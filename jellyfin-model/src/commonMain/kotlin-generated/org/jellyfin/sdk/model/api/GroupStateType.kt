@@ -17,12 +17,24 @@ import kotlinx.serialization.Serializable
 public enum class GroupStateType(
 	public val serialName: String,
 ) {
+	/**
+	 * The group is in idle state. No media is playing.
+	 */
 	@SerialName("Idle")
 	IDLE("Idle"),
+	/**
+	 * The group is in waiting state. Playback is paused. Will start playing when users are ready.
+	 */
 	@SerialName("Waiting")
 	WAITING("Waiting"),
+	/**
+	 * The group is in paused state. Playback is paused. Will resume on play command.
+	 */
 	@SerialName("Paused")
 	PAUSED("Paused"),
+	/**
+	 * The group is in playing state. Playback is advancing.
+	 */
 	@SerialName("Playing")
 	PLAYING("Playing"),
 	;

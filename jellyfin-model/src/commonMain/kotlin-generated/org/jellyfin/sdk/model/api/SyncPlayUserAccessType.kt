@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class SyncPlayUserAccessType(
 	public val serialName: String,
 ) {
+	/**
+	 * User can create groups and join them.
+	 */
 	@SerialName("CreateAndJoinGroups")
 	CREATE_AND_JOIN_GROUPS("CreateAndJoinGroups"),
+	/**
+	 * User can only join already existing groups.
+	 */
 	@SerialName("JoinGroups")
 	JOIN_GROUPS("JoinGroups"),
+	/**
+	 * SyncPlay is disabled for the user.
+	 */
 	@SerialName("None")
 	NONE("None"),
 	;

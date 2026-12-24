@@ -7,6 +7,7 @@ package org.jellyfin.sdk.api.operations
 
 import kotlin.Any
 import kotlin.Boolean
+import kotlin.Deprecated
 import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
@@ -19,6 +20,7 @@ import org.jellyfin.sdk.api.client.extensions.delete
 import org.jellyfin.sdk.api.client.extensions.post
 import org.jellyfin.sdk.model.UUID
 import org.jellyfin.sdk.model.api.CreateUserByName
+import org.jellyfin.sdk.model.api.CreateUserDto
 import org.jellyfin.sdk.model.api.UpdateUserPassword
 import org.jellyfin.sdk.model.api.UserConfiguration
 import org.jellyfin.sdk.model.api.UserDto
@@ -28,8 +30,19 @@ public class UserApi(
 	private val api: ApiClient,
 ) : Api {
 	/**
+	 * Registers a new user account.
+	 */
+	public suspend fun createUser(`data`: CreateUserDto): Response<Unit> {
+		val pathParameters = emptyMap<String, Any?>()
+		val queryParameters = emptyMap<String, Any?>()
+		val response = api.post<Unit>("/Users/Create", pathParameters, queryParameters, data)
+		return response
+	}
+
+	/**
 	 * Creates a user.
 	 */
+	@Deprecated("This member is deprecated and may be removed in the future")
 	public suspend fun createUserByName(`data`: CreateUserByName): Response<UserDto> {
 		val pathParameters = emptyMap<String, Any?>()
 		val queryParameters = emptyMap<String, Any?>()

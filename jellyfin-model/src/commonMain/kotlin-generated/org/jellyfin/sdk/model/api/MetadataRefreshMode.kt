@@ -14,12 +14,24 @@ import kotlinx.serialization.Serializable
 public enum class MetadataRefreshMode(
 	public val serialName: String,
 ) {
+	/**
+	 * The none.
+	 */
 	@SerialName("None")
 	NONE("None"),
+	/**
+	 * The validation only.
+	 */
 	@SerialName("ValidationOnly")
 	VALIDATION_ONLY("ValidationOnly"),
+	/**
+	 * Providers will be executed based on default rules.
+	 */
 	@SerialName("Default")
 	DEFAULT("Default"),
+	/**
+	 * All providers will be executed to search for new metadata.
+	 */
 	@SerialName("FullRefresh")
 	FULL_REFRESH("FullRefresh"),
 	;

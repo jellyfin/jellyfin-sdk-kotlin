@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class PlaybackOrder(
 	public val serialName: String,
 ) {
+	/**
+	 * Sorted playlist.
+	 */
 	@SerialName("Default")
 	DEFAULT("Default"),
+	/**
+	 * Shuffled playlist.
+	 */
 	@SerialName("Shuffle")
 	SHUFFLE("Shuffle"),
 	;

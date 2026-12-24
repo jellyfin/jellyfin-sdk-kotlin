@@ -17,16 +17,34 @@ import kotlinx.serialization.Serializable
 public enum class MediaStreamType(
 	public val serialName: String,
 ) {
+	/**
+	 * The audio.
+	 */
 	@SerialName("Audio")
 	AUDIO("Audio"),
+	/**
+	 * The video.
+	 */
 	@SerialName("Video")
 	VIDEO("Video"),
+	/**
+	 * The subtitle.
+	 */
 	@SerialName("Subtitle")
 	SUBTITLE("Subtitle"),
+	/**
+	 * The embedded image.
+	 */
 	@SerialName("EmbeddedImage")
 	EMBEDDED_IMAGE("EmbeddedImage"),
+	/**
+	 * The data.
+	 */
 	@SerialName("Data")
 	DATA("Data"),
+	/**
+	 * The lyric.
+	 */
 	@SerialName("Lyric")
 	LYRIC("Lyric"),
 	;

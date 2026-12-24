@@ -74,6 +74,21 @@ public data class UserItemDataDto(
 	@SerialName("Played")
 	public val played: Boolean,
 	/**
+	 * A value indicating whether this has been partially played.
+	 */
+	@SerialName("PartiallyPlayed")
+	public val partiallyPlayed: Boolean,
+	/**
+	 * The skip count.
+	 */
+	@SerialName("SkipCount")
+	public val skipCount: Int,
+	/**
+	 * The last skipped date.
+	 */
+	@SerialName("LastSkippedDate")
+	public val lastSkippedDate: DateTime? = null,
+	/**
 	 * The key.
 	 */
 	@SerialName("Key")

@@ -6,6 +6,7 @@
 package org.jellyfin.sdk.api.operations
 
 import kotlin.Any
+import kotlin.Deprecated
 import kotlin.String
 import kotlin.collections.emptyMap
 import org.jellyfin.sdk.api.client.ApiClient
@@ -41,6 +42,7 @@ public class BrandingApi(
 	/**
 	 * Gets branding configuration.
 	 */
+	@Deprecated("This member is deprecated and may be removed in the future")
 	public suspend fun getBrandingOptions(): Response<BrandingOptionsDto> {
 		val pathParameters = emptyMap<String, Any?>()
 		val queryParameters = emptyMap<String, Any?>()

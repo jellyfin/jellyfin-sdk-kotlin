@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class AudioSpatialFormat(
 	public val serialName: String,
 ) {
+	/**
+	 * None audio spatial format.
+	 */
 	@SerialName("None")
 	NONE("None"),
+	/**
+	 * Dolby Atmos audio spatial format.
+	 */
 	@SerialName("DolbyAtmos")
 	DOLBY_ATMOS("DolbyAtmos"),
+	/**
+	 * DTS:X audio spatial format.
+	 */
 	@SerialName("DTSX")
 	DTSX("DTSX"),
 	;

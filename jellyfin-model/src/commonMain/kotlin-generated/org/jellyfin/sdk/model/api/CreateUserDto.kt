@@ -10,18 +10,23 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * The custom value option for custom database providers.
+ * The user registration request body.
  */
 @Serializable
-public data class CustomDatabaseOption(
+public data class CreateUserDto(
 	/**
-	 * The key of the value.
+	 * The username.
 	 */
-	@SerialName("Key")
-	public val key: String,
+	@SerialName("Username")
+	public val username: String,
 	/**
-	 * The value.
+	 * The password. Required for administrator accounts.
 	 */
-	@SerialName("Value")
-	public val `value`: String,
+	@SerialName("Password")
+	public val password: String? = null,
+	/**
+	 * The user policy.
+	 */
+	@SerialName("Policy")
+	public val policy: UserPolicy? = null,
 )

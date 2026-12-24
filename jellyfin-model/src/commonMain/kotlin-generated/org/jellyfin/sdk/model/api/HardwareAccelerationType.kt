@@ -17,20 +17,44 @@ import kotlinx.serialization.Serializable
 public enum class HardwareAccelerationType(
 	public val serialName: String,
 ) {
+	/**
+	 * Software acceleration.
+	 */
 	@SerialName("none")
 	NONE("none"),
+	/**
+	 * AMD AMF.
+	 */
 	@SerialName("amf")
 	AMF("amf"),
+	/**
+	 * Intel Quick Sync Video.
+	 */
 	@SerialName("qsv")
 	QSV("qsv"),
+	/**
+	 * NVIDIA NVENC.
+	 */
 	@SerialName("nvenc")
 	NVENC("nvenc"),
+	/**
+	 * Video4Linux2 V4L2M2M.
+	 */
 	@SerialName("v4l2m2m")
 	V_4L_2M_2M("v4l2m2m"),
+	/**
+	 * Video Acceleration API (VAAPI).
+	 */
 	@SerialName("vaapi")
 	VAAPI("vaapi"),
+	/**
+	 * Video ToolBox.
+	 */
 	@SerialName("videotoolbox")
 	VIDEOTOOLBOX("videotoolbox"),
+	/**
+	 * Rockchip Media Process Platform (RKMPP).
+	 */
 	@SerialName("rkmpp")
 	RKMPP("rkmpp"),
 	;

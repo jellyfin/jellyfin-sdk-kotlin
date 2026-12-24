@@ -17,30 +17,71 @@ import kotlinx.serialization.Serializable
 public enum class VideoRangeType(
 	public val serialName: String,
 ) {
+	/**
+	 * Unknown video range type.
+	 */
 	@SerialName("Unknown")
 	UNKNOWN("Unknown"),
+	/**
+	 * SDR video range type (8bit).
+	 */
 	@SerialName("SDR")
 	SDR("SDR"),
+	/**
+	 * HDR10 video range type (10bit).
+	 */
 	@SerialName("HDR10")
 	HDR10("HDR10"),
+	/**
+	 * HLG video range type (10bit).
+	 */
 	@SerialName("HLG")
 	HLG("HLG"),
+	/**
+	 * Dolby Vision video range type (10bit encoded / 12bit remapped).
+	 */
 	@SerialName("DOVI")
 	DOVI("DOVI"),
+	/**
+	 * Dolby Vision with HDR10 video range fallback (10bit).
+	 */
 	@SerialName("DOVIWithHDR10")
 	DOVI_WITH_HDR10("DOVIWithHDR10"),
+	/**
+	 * Dolby Vision with HLG video range fallback (10bit).
+	 */
 	@SerialName("DOVIWithHLG")
 	DOVI_WITH_HLG("DOVIWithHLG"),
+	/**
+	 * Dolby Vision with SDR video range fallback (8bit / 10bit).
+	 */
 	@SerialName("DOVIWithSDR")
 	DOVI_WITH_SDR("DOVIWithSDR"),
+	/**
+	 * Dolby Vision with Enhancment Layer (Profile 7).
+	 */
 	@SerialName("DOVIWithEL")
 	DOVI_WITH_EL("DOVIWithEL"),
+	/**
+	 * Dolby Vision and HDR10+ Metadata coexists.
+	 */
 	@SerialName("DOVIWithHDR10Plus")
 	DOVI_WITH_HDR10_PLUS("DOVIWithHDR10Plus"),
+	/**
+	 * Dolby Vision with Enhancment Layer (Profile 7) and HDR10+ Metadata coexists.
+	 */
 	@SerialName("DOVIWithELHDR10Plus")
 	DOVI_WITH_ELHDR10_PLUS("DOVIWithELHDR10Plus"),
+	/**
+	 * Dolby Vision with invalid configuration, e.g. Profile 8 compat id 6 or inconsistent base-layer color metadata.
+	 * The base layer is classified as HDR only when its transfer characteristics signal PQ or HLG.
+	 * Otherwise, it is classified as SDR.
+	 */
 	@SerialName("DOVIInvalid")
 	DOVI_INVALID("DOVIInvalid"),
+	/**
+	 * HDR10+ video range type (10bit to 16bit).
+	 */
 	@SerialName("HDR10Plus")
 	HDR10_PLUS("HDR10Plus"),
 	;

@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class RatingType(
 	public val serialName: String,
 ) {
+	/**
+	 * The rating is a numeric score.
+	 */
 	@SerialName("Score")
 	SCORE("Score"),
+	/**
+	 * The rating is based on likes.
+	 */
 	@SerialName("Likes")
 	LIKES("Likes"),
 	;

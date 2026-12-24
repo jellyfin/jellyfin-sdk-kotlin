@@ -17,22 +17,49 @@ import kotlinx.serialization.Serializable
 public enum class ImageResolution(
 	public val serialName: String,
 ) {
+	/**
+	 * MatchSource.
+	 */
 	@SerialName("MatchSource")
 	MATCH_SOURCE("MatchSource"),
+	/**
+	 * 144p.
+	 */
 	@SerialName("P144")
 	P144("P144"),
+	/**
+	 * 240p.
+	 */
 	@SerialName("P240")
 	P240("P240"),
+	/**
+	 * 360p.
+	 */
 	@SerialName("P360")
 	P360("P360"),
+	/**
+	 * 480p.
+	 */
 	@SerialName("P480")
 	P480("P480"),
+	/**
+	 * 720p.
+	 */
 	@SerialName("P720")
 	P720("P720"),
+	/**
+	 * 1080p.
+	 */
 	@SerialName("P1080")
 	P1080("P1080"),
+	/**
+	 * 1440p.
+	 */
 	@SerialName("P1440")
 	P1440("P1440"),
+	/**
+	 * 2160p.
+	 */
 	@SerialName("P2160")
 	P2160("P2160"),
 	;

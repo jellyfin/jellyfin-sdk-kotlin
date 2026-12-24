@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class VideoRange(
 	public val serialName: String,
 ) {
+	/**
+	 * Unknown video range.
+	 */
 	@SerialName("Unknown")
 	UNKNOWN("Unknown"),
+	/**
+	 * SDR video range.
+	 */
 	@SerialName("SDR")
 	SDR("SDR"),
+	/**
+	 * HDR video range.
+	 */
 	@SerialName("HDR")
 	HDR("HDR"),
 	;

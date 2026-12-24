@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class ChannelType(
 	public val serialName: String,
 ) {
+	/**
+	 * The TV.
+	 */
 	@SerialName("TV")
 	TV("TV"),
+	/**
+	 * The radio.
+	 */
 	@SerialName("Radio")
 	RADIO("Radio"),
 	;

@@ -8,6 +8,7 @@ package org.jellyfin.sdk.api.operations
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.ByteArray
+import kotlin.Deprecated
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
@@ -202,6 +203,7 @@ public class LiveTvApi(
 	 *
 	 * @param newDevicesOnly Only discover new tuners.
 	 */
+	@Deprecated("This member is deprecated and may be removed in the future")
 	public suspend fun discvoverTuners(newDevicesOnly: Boolean? = false): Response<List<TunerHostInfo>> {
 		val pathParameters = emptyMap<String, Any?>()
 		val queryParameters = buildMap<String, Any?>(1) {
@@ -343,7 +345,7 @@ public class LiveTvApi(
 	 * @param container Container type.
 	 */
 	public suspend fun getLiveStreamFile(streamId: String, container: String): Response<ByteArray> {
-		require(Regex("""^[a-zA-Z0-9\-\._,|]{0,40}$""").matches(container)) { """Parameter "container" must match ^[a-zA-Z0-9\-\._,|]{0,40}$.""" }
+		require(Regex("""^[a-zA-Z0-9\-\._,|]{0,256}$""").matches(container)) { """Parameter "container" must match ^[a-zA-Z0-9\-\._,|]{0,256}$.""" }
 		val pathParameters = buildMap<String, Any?>(2) {
 			put("streamId", streamId)
 			put("container", container)
@@ -361,7 +363,7 @@ public class LiveTvApi(
 	 * @param container Container type.
 	 */
 	public fun getLiveStreamFileUrl(streamId: String, container: String): String {
-		require(Regex("""^[a-zA-Z0-9\-\._,|]{0,40}$""").matches(container)) { """Parameter "container" must match ^[a-zA-Z0-9\-\._,|]{0,40}$.""" }
+		require(Regex("""^[a-zA-Z0-9\-\._,|]{0,256}$""").matches(container)) { """Parameter "container" must match ^[a-zA-Z0-9\-\._,|]{0,256}$.""" }
 		val pathParameters = buildMap<String, Any?>(2) {
 			put("streamId", streamId)
 			put("container", container)

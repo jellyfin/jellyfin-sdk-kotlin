@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class DeinterlaceMethod(
 	public val serialName: String,
 ) {
+	/**
+	 * YADIF.
+	 */
 	@SerialName("yadif")
 	YADIF("yadif"),
+	/**
+	 * BWDIF.
+	 */
 	@SerialName("bwdif")
 	BWDIF("bwdif"),
 	;

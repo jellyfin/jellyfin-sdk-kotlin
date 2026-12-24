@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class LiveTvServiceStatus(
 	public val serialName: String,
 ) {
+	/**
+	 * The service is available.
+	 */
 	@SerialName("Ok")
 	OK("Ok"),
+	/**
+	 * The service is unavailable.
+	 */
 	@SerialName("Unavailable")
 	UNAVAILABLE("Unavailable"),
 	;

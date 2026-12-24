@@ -17,102 +17,249 @@ import kotlinx.serialization.Serializable
 public enum class ItemFields(
 	public val serialName: String,
 ) {
+	/**
+	 * The air time.
+	 */
 	@SerialName("AirTime")
 	AIR_TIME("AirTime"),
+	/**
+	 * The can delete.
+	 */
 	@SerialName("CanDelete")
 	CAN_DELETE("CanDelete"),
+	/**
+	 * The can download.
+	 */
 	@SerialName("CanDownload")
 	CAN_DOWNLOAD("CanDownload"),
+	/**
+	 * The channel information.
+	 */
 	@SerialName("ChannelInfo")
 	CHANNEL_INFO("ChannelInfo"),
+	/**
+	 * The chapters.
+	 */
 	@SerialName("Chapters")
 	CHAPTERS("Chapters"),
+	/**
+	 * The trick play manifest.
+	 */
 	@SerialName("Trickplay")
 	TRICKPLAY("Trickplay"),
+	/**
+	 * The child count.
+	 */
 	@SerialName("ChildCount")
 	CHILD_COUNT("ChildCount"),
+	/**
+	 * The cumulative run time ticks.
+	 */
 	@SerialName("CumulativeRunTimeTicks")
 	CUMULATIVE_RUN_TIME_TICKS("CumulativeRunTimeTicks"),
+	/**
+	 * The custom rating.
+	 */
 	@SerialName("CustomRating")
 	CUSTOM_RATING("CustomRating"),
+	/**
+	 * The date created of the item.
+	 */
 	@SerialName("DateCreated")
 	DATE_CREATED("DateCreated"),
+	/**
+	 * The date last media added.
+	 */
 	@SerialName("DateLastMediaAdded")
 	DATE_LAST_MEDIA_ADDED("DateLastMediaAdded"),
+	/**
+	 * Item display preferences.
+	 */
 	@SerialName("DisplayPreferencesId")
 	DISPLAY_PREFERENCES_ID("DisplayPreferencesId"),
+	/**
+	 * The etag.
+	 */
 	@SerialName("Etag")
 	ETAG("Etag"),
+	/**
+	 * The external urls.
+	 */
 	@SerialName("ExternalUrls")
 	EXTERNAL_URLS("ExternalUrls"),
+	/**
+	 * Genres.
+	 */
 	@SerialName("Genres")
 	GENRES("Genres"),
+	/**
+	 * The item counts.
+	 */
 	@SerialName("ItemCounts")
 	ITEM_COUNTS("ItemCounts"),
+	/**
+	 * The media source count.
+	 */
 	@SerialName("MediaSourceCount")
 	MEDIA_SOURCE_COUNT("MediaSourceCount"),
+	/**
+	 * The media versions.
+	 */
 	@SerialName("MediaSources")
 	MEDIA_SOURCES("MediaSources"),
+	/**
+	 * The original title.
+	 */
 	@SerialName("OriginalTitle")
 	ORIGINAL_TITLE("OriginalTitle"),
+	/**
+	 * The item overview.
+	 */
 	@SerialName("Overview")
 	OVERVIEW("Overview"),
+	/**
+	 * The id of the item's parent.
+	 */
 	@SerialName("ParentId")
 	PARENT_ID("ParentId"),
+	/**
+	 * The physical path of the item.
+	 */
 	@SerialName("Path")
 	PATH("Path"),
+	/**
+	 * The list of people for the item.
+	 */
 	@SerialName("People")
 	PEOPLE("People"),
+	/**
+	 * Value indicating whether playback access is granted.
+	 */
 	@SerialName("PlayAccess")
 	PLAY_ACCESS("PlayAccess"),
+	/**
+	 * The production locations.
+	 */
 	@SerialName("ProductionLocations")
 	PRODUCTION_LOCATIONS("ProductionLocations"),
+	/**
+	 * The ids from IMDb, TMDb, etc.
+	 */
 	@SerialName("ProviderIds")
 	PROVIDER_IDS("ProviderIds"),
+	/**
+	 * The aspect ratio of the primary image.
+	 */
 	@SerialName("PrimaryImageAspectRatio")
 	PRIMARY_IMAGE_ASPECT_RATIO("PrimaryImageAspectRatio"),
+	/**
+	 * The recursive item count.
+	 */
 	@SerialName("RecursiveItemCount")
 	RECURSIVE_ITEM_COUNT("RecursiveItemCount"),
+	/**
+	 * The settings.
+	 */
 	@SerialName("Settings")
 	SETTINGS("Settings"),
+	/**
+	 * The series studio.
+	 */
 	@SerialName("SeriesStudio")
 	SERIES_STUDIO("SeriesStudio"),
+	/**
+	 * The sort name of the item.
+	 */
 	@SerialName("SortName")
 	SORT_NAME("SortName"),
+	/**
+	 * The special episode numbers.
+	 */
 	@SerialName("SpecialEpisodeNumbers")
 	SPECIAL_EPISODE_NUMBERS("SpecialEpisodeNumbers"),
+	/**
+	 * The studios of the item.
+	 */
 	@SerialName("Studios")
 	STUDIOS("Studios"),
+	/**
+	 * The taglines of the item.
+	 */
 	@SerialName("Taglines")
 	TAGLINES("Taglines"),
+	/**
+	 * The tags.
+	 */
 	@SerialName("Tags")
 	TAGS("Tags"),
+	/**
+	 * The trailer url of the item.
+	 */
 	@SerialName("RemoteTrailers")
 	REMOTE_TRAILERS("RemoteTrailers"),
+	/**
+	 * The media streams.
+	 */
 	@SerialName("MediaStreams")
 	MEDIA_STREAMS("MediaStreams"),
+	/**
+	 * The season user data.
+	 */
 	@SerialName("SeasonUserData")
 	SEASON_USER_DATA("SeasonUserData"),
+	/**
+	 * The last time metadata was refreshed.
+	 */
 	@SerialName("DateLastRefreshed")
 	DATE_LAST_REFRESHED("DateLastRefreshed"),
+	/**
+	 * The last time metadata was saved.
+	 */
 	@SerialName("DateLastSaved")
 	DATE_LAST_SAVED("DateLastSaved"),
+	/**
+	 * The refresh state.
+	 */
 	@SerialName("RefreshState")
 	REFRESH_STATE("RefreshState"),
+	/**
+	 * The channel image.
+	 */
 	@SerialName("ChannelImage")
 	CHANNEL_IMAGE("ChannelImage"),
+	/**
+	 * Value indicating whether media source display is enabled.
+	 */
 	@SerialName("EnableMediaSourceDisplay")
 	ENABLE_MEDIA_SOURCE_DISPLAY("EnableMediaSourceDisplay"),
+	/**
+	 * The width.
+	 */
 	@SerialName("Width")
 	WIDTH("Width"),
+	/**
+	 * The height.
+	 */
 	@SerialName("Height")
 	HEIGHT("Height"),
+	/**
+	 * The external Ids.
+	 */
 	@SerialName("ExtraIds")
 	EXTRA_IDS("ExtraIds"),
+	/**
+	 * The local trailer count.
+	 */
 	@SerialName("LocalTrailerCount")
 	LOCAL_TRAILER_COUNT("LocalTrailerCount"),
+	/**
+	 * Value indicating whether the item is HD.
+	 */
 	@SerialName("IsHD")
 	IS_HD("IsHD"),
+	/**
+	 * The special feature count.
+	 */
 	@SerialName("SpecialFeatureCount")
 	SPECIAL_FEATURE_COUNT("SpecialFeatureCount"),
 	;

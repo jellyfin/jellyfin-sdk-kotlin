@@ -31,7 +31,7 @@ public data class LibraryStorageDto(
 	@SerialName("Name")
 	public val name: String,
 	/**
-	 * The storage informations about the folders used in a library.
+	 * The storage information about the folders used in a library.
 	 */
 	@SerialName("Folders")
 	public val folders: List<FolderStorageDto>,

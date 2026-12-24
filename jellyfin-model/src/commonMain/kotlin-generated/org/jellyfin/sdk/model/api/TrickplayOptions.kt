@@ -33,7 +33,7 @@ public data class TrickplayOptions(
 	@SerialName("EnableKeyFrameOnlyExtraction")
 	public val enableKeyFrameOnlyExtraction: Boolean,
 	/**
-	 * The behavior used by trickplay provider on library scan/update.
+	 * The behavior used by trick play provider on library scan/update.
 	 */
 	@SerialName("ScanBehavior")
 	public val scanBehavior: TrickplayScanBehavior,
@@ -43,7 +43,7 @@ public data class TrickplayOptions(
 	@SerialName("ProcessPriority")
 	public val processPriority: ProcessPriorityClass,
 	/**
-	 * The interval, in ms, between each new trickplay image.
+	 * The interval, in ms, between each new trick play image.
 	 */
 	@SerialName("Interval")
 	public val interval: Int,

@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class SortOrder(
 	public val serialName: String,
 ) {
+	/**
+	 * Sort in increasing order.
+	 */
 	@SerialName("Ascending")
 	ASCENDING("Ascending"),
+	/**
+	 * Sort in decreasing order.
+	 */
 	@SerialName("Descending")
 	DESCENDING("Descending"),
 	;

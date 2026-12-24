@@ -17,64 +17,154 @@ import kotlinx.serialization.Serializable
 public enum class ItemSortBy(
 	public val serialName: String,
 ) {
+	/**
+	 * Default sort order.
+	 */
 	@SerialName("Default")
 	DEFAULT("Default"),
+	/**
+	 * The aired episode order.
+	 */
 	@SerialName("AiredEpisodeOrder")
 	AIRED_EPISODE_ORDER("AiredEpisodeOrder"),
+	/**
+	 * The album.
+	 */
 	@SerialName("Album")
 	ALBUM("Album"),
+	/**
+	 * The album artist.
+	 */
 	@SerialName("AlbumArtist")
 	ALBUM_ARTIST("AlbumArtist"),
+	/**
+	 * The artist.
+	 */
 	@SerialName("Artist")
 	ARTIST("Artist"),
+	/**
+	 * The date created.
+	 */
 	@SerialName("DateCreated")
 	DATE_CREATED("DateCreated"),
+	/**
+	 * The official rating.
+	 */
 	@SerialName("OfficialRating")
 	OFFICIAL_RATING("OfficialRating"),
+	/**
+	 * The date played.
+	 */
 	@SerialName("DatePlayed")
 	DATE_PLAYED("DatePlayed"),
+	/**
+	 * The premiere date.
+	 */
 	@SerialName("PremiereDate")
 	PREMIERE_DATE("PremiereDate"),
+	/**
+	 * The start date.
+	 */
 	@SerialName("StartDate")
 	START_DATE("StartDate"),
+	/**
+	 * The sort name.
+	 */
 	@SerialName("SortName")
 	SORT_NAME("SortName"),
+	/**
+	 * The name.
+	 */
 	@SerialName("Name")
 	NAME("Name"),
+	/**
+	 * The random.
+	 */
 	@SerialName("Random")
 	RANDOM("Random"),
+	/**
+	 * The runtime.
+	 */
 	@SerialName("Runtime")
 	RUNTIME("Runtime"),
+	/**
+	 * The community rating.
+	 */
 	@SerialName("CommunityRating")
 	COMMUNITY_RATING("CommunityRating"),
+	/**
+	 * The production year.
+	 */
 	@SerialName("ProductionYear")
 	PRODUCTION_YEAR("ProductionYear"),
+	/**
+	 * The play count.
+	 */
 	@SerialName("PlayCount")
 	PLAY_COUNT("PlayCount"),
+	/**
+	 * The critic rating.
+	 */
 	@SerialName("CriticRating")
 	CRITIC_RATING("CriticRating"),
+	/**
+	 * The IsFolder boolean.
+	 */
 	@SerialName("IsFolder")
 	IS_FOLDER("IsFolder"),
+	/**
+	 * The IsUnplayed boolean.
+	 */
 	@SerialName("IsUnplayed")
 	IS_UNPLAYED("IsUnplayed"),
+	/**
+	 * The IsPlayed boolean.
+	 */
 	@SerialName("IsPlayed")
 	IS_PLAYED("IsPlayed"),
+	/**
+	 * The series sort.
+	 */
 	@SerialName("SeriesSortName")
 	SERIES_SORT_NAME("SeriesSortName"),
+	/**
+	 * The video bitrate.
+	 */
 	@SerialName("VideoBitRate")
 	VIDEO_BIT_RATE("VideoBitRate"),
+	/**
+	 * The air time.
+	 */
 	@SerialName("AirTime")
 	AIR_TIME("AirTime"),
+	/**
+	 * The studio.
+	 */
 	@SerialName("Studio")
 	STUDIO("Studio"),
+	/**
+	 * The IsFavouriteOrLiked boolean.
+	 */
 	@SerialName("IsFavoriteOrLiked")
 	IS_FAVORITE_OR_LIKED("IsFavoriteOrLiked"),
+	/**
+	 * The last content added date.
+	 */
 	@SerialName("DateLastContentAdded")
 	DATE_LAST_CONTENT_ADDED("DateLastContentAdded"),
+	/**
+	 * The series last played date.
+	 */
 	@SerialName("SeriesDatePlayed")
 	SERIES_DATE_PLAYED("SeriesDatePlayed"),
+	/**
+	 * The parent index number.
+	 */
 	@SerialName("ParentIndexNumber")
 	PARENT_INDEX_NUMBER("ParentIndexNumber"),
+	/**
+	 * The index number.
+	 */
 	@SerialName("IndexNumber")
 	INDEX_NUMBER("IndexNumber"),
 	;

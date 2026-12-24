@@ -17,14 +17,29 @@ import kotlinx.serialization.Serializable
 public enum class MediaType(
 	public val serialName: String,
 ) {
+	/**
+	 * Unknown media type.
+	 */
 	@SerialName("Unknown")
 	UNKNOWN("Unknown"),
+	/**
+	 * Video media.
+	 */
 	@SerialName("Video")
 	VIDEO("Video"),
+	/**
+	 * Audio media.
+	 */
 	@SerialName("Audio")
 	AUDIO("Audio"),
+	/**
+	 * Photo media.
+	 */
 	@SerialName("Photo")
 	PHOTO("Photo"),
+	/**
+	 * Book media.
+	 */
 	@SerialName("Book")
 	BOOK("Book"),
 	;

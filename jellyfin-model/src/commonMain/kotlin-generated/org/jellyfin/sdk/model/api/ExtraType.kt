@@ -10,32 +10,71 @@ import kotlin.requireNotNull
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/**
+ * The type of extra media associated with an item.
+ */
 @Serializable
 public enum class ExtraType(
 	public val serialName: String,
 ) {
+	/**
+	 * An unknown extra type.
+	 */
 	@SerialName("Unknown")
 	UNKNOWN("Unknown"),
+	/**
+	 * A short clip.
+	 */
 	@SerialName("Clip")
 	CLIP("Clip"),
+	/**
+	 * A trailer.
+	 */
 	@SerialName("Trailer")
 	TRAILER("Trailer"),
+	/**
+	 * A behind-the-scenes video.
+	 */
 	@SerialName("BehindTheScenes")
 	BEHIND_THE_SCENES("BehindTheScenes"),
+	/**
+	 * A deleted scene.
+	 */
 	@SerialName("DeletedScene")
 	DELETED_SCENE("DeletedScene"),
+	/**
+	 * An interview.
+	 */
 	@SerialName("Interview")
 	INTERVIEW("Interview"),
+	/**
+	 * A scene.
+	 */
 	@SerialName("Scene")
 	SCENE("Scene"),
+	/**
+	 * A sample video.
+	 */
 	@SerialName("Sample")
 	SAMPLE("Sample"),
+	/**
+	 * A theme song.
+	 */
 	@SerialName("ThemeSong")
 	THEME_SONG("ThemeSong"),
+	/**
+	 * A theme video.
+	 */
 	@SerialName("ThemeVideo")
 	THEME_VIDEO("ThemeVideo"),
+	/**
+	 * A featurette.
+	 */
 	@SerialName("Featurette")
 	FEATURETTE("Featurette"),
+	/**
+	 * A short film.
+	 */
 	@SerialName("Short")
 	SHORT("Short"),
 	;

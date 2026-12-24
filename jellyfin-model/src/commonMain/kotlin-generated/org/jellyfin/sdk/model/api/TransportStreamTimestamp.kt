@@ -17,10 +17,19 @@ import kotlinx.serialization.Serializable
 public enum class TransportStreamTimestamp(
 	public val serialName: String,
 ) {
+	/**
+	 * The stream contains no timestamps.
+	 */
 	@SerialName("None")
 	NONE("None"),
+	/**
+	 * The stream contains zero-value timestamps.
+	 */
 	@SerialName("Zero")
 	ZERO("Zero"),
+	/**
+	 * The stream contains valid timestamps.
+	 */
 	@SerialName("Valid")
 	VALID("Valid"),
 	;

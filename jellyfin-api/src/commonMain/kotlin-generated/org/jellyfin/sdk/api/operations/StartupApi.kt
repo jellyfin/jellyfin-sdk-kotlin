@@ -24,6 +24,7 @@ public class StartupApi(
 	/**
 	 * Completes the startup wizard.
 	 */
+	@Deprecated("This member is deprecated and may be removed in the future")
 	public suspend fun completeWizard(): Response<Unit> {
 		val pathParameters = emptyMap<String, Any?>()
 		val queryParameters = emptyMap<String, Any?>()
@@ -93,6 +94,7 @@ public class StartupApi(
 	/**
 	 * Sets the user name and password.
 	 */
+	@Deprecated("This member is deprecated and may be removed in the future")
 	public suspend fun updateStartupUser(`data`: StartupUserDto? = null): Response<Unit> {
 		val pathParameters = emptyMap<String, Any?>()
 		val queryParameters = emptyMap<String, Any?>()

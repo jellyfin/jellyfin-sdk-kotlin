@@ -18,8 +18,14 @@ import kotlinx.serialization.Serializable
 public enum class MediaStreamProtocol(
 	public val serialName: String,
 ) {
+	/**
+	 * HTTP.
+	 */
 	@SerialName("http")
 	HTTP("http"),
+	/**
+	 * HTTP Live Streaming.
+	 */
 	@SerialName("hls")
 	HLS("hls"),
 	;

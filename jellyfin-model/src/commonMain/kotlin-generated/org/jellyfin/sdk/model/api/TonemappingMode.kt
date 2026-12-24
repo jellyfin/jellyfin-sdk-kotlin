@@ -17,14 +17,29 @@ import kotlinx.serialization.Serializable
 public enum class TonemappingMode(
 	public val serialName: String,
 ) {
+	/**
+	 * Auto.
+	 */
 	@SerialName("auto")
 	AUTO("auto"),
+	/**
+	 * Max.
+	 */
 	@SerialName("max")
 	MAX("max"),
+	/**
+	 * RGB.
+	 */
 	@SerialName("rgb")
 	RGB("rgb"),
+	/**
+	 * Lum.
+	 */
 	@SerialName("lum")
 	LUM("lum"),
+	/**
+	 * ITP.
+	 */
 	@SerialName("itp")
 	ITP("itp"),
 	;

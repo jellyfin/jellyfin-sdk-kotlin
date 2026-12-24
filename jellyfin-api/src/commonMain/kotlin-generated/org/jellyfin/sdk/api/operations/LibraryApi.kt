@@ -1346,7 +1346,7 @@ public class LibraryApi(
 	 * @param imageRefreshMode (Optional) Specifies the image refresh mode.
 	 * @param replaceAllMetadata (Optional) Determines if metadata should be replaced. Only applicable if mode is FullRefresh.
 	 * @param replaceAllImages (Optional) Determines if images should be replaced. Only applicable if mode is FullRefresh.
-	 * @param regenerateTrickplay (Optional) Determines if trickplay images should be replaced. Only applicable if mode is FullRefresh.
+	 * @param regenerateTrickplay (Optional) Determines if trick play images should be replaced. Only applicable if mode is FullRefresh.
 	 */
 	public suspend fun refreshItem(
 		itemId: UUID,

@@ -17,12 +17,24 @@ import kotlinx.serialization.Serializable
 public enum class TaskTriggerInfoType(
 	public val serialName: String,
 ) {
+	/**
+	 * The daily trigger.
+	 */
 	@SerialName("DailyTrigger")
 	DAILY_TRIGGER("DailyTrigger"),
+	/**
+	 * The weekly trigger.
+	 */
 	@SerialName("WeeklyTrigger")
 	WEEKLY_TRIGGER("WeeklyTrigger"),
+	/**
+	 * The interval trigger.
+	 */
 	@SerialName("IntervalTrigger")
 	INTERVAL_TRIGGER("IntervalTrigger"),
+	/**
+	 * The startup trigger.
+	 */
 	@SerialName("StartupTrigger")
 	STARTUP_TRIGGER("StartupTrigger"),
 	;

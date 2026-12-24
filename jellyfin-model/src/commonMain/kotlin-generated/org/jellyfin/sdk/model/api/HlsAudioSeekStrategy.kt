@@ -18,8 +18,19 @@ import kotlinx.serialization.Serializable
 public enum class HlsAudioSeekStrategy(
 	public val serialName: String,
 ) {
+	/**
+	 * When video is transcoded and audio is copied, use a bitstream filter
+	 * to drop copied audio packets before the seek point, aligning them
+	 * with the accurately-seeked video. Timestamps are accurate and audio
+	 * remains stream-copied (no re-encoding overhead).
+	 */
 	@SerialName("TrimCopiedAudio")
 	TRIM_COPIED_AUDIO("TrimCopiedAudio"),
+	/**
+	 * Prevent audio streams from being copied if the video stream is transcoded.
+	 * The resulting timestamps will be accurate, but additional audio transcoding
+	 * overhead will be incurred.
+	 */
 	@SerialName("TranscodeAudio")
 	TRANSCODE_AUDIO("TranscodeAudio"),
 	;

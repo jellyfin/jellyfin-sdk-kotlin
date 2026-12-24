@@ -17,14 +17,32 @@ import kotlinx.serialization.Serializable
 public enum class DownMixStereoAlgorithms(
 	public val serialName: String,
 ) {
+	/**
+	 * No special algorithm.
+	 */
 	@SerialName("None")
 	NONE("None"),
+	/**
+	 * Algorithm by Dave_750.
+	 * Sourced from https://superuser.com/questions/852400/properly-downmix-5-1-to-stereo-using-ffmpeg/1410620#1410620.
+	 */
 	@SerialName("Dave750")
 	DAVE_750("Dave750"),
+	/**
+	 * Nightmode Dialogue algorithm.
+	 * Sourced from https://superuser.com/questions/852400/properly-downmix-5-1-to-stereo-using-ffmpeg/1410620#1410620.
+	 */
 	@SerialName("NightmodeDialogue")
 	NIGHTMODE_DIALOGUE("NightmodeDialogue"),
+	/**
+	 * RFC7845 Section 5.1.1.5 defined algorithm.
+	 */
 	@SerialName("Rfc7845")
 	RFC_7845("Rfc7845"),
+	/**
+	 * AC-4 standard algorithm with its default gain values.
+	 * Defined in ETSI TS 103 190 Section 6.2.17.
+	 */
 	@SerialName("Ac4")
 	AC_4("Ac4"),
 	;

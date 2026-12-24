@@ -17,8 +17,14 @@ import kotlinx.serialization.Serializable
 public enum class TranscodeSeekInfo(
 	public val serialName: String,
 ) {
+	/**
+	 * The seek method is chosen automatically.
+	 */
 	@SerialName("Auto")
 	AUTO("Auto"),
+	/**
+	 * Seeking is performed by byte position.
+	 */
 	@SerialName("Bytes")
 	BYTES("Bytes"),
 	;
